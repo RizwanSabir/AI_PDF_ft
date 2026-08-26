@@ -1,0 +1,238 @@
+{
+  "type": "object",
+  "description": "NY Surrogate's Court petition — Form P-1 (Petition for Probate) OR Form A-1 (Petition for Letters of Administration, intestacy/no will). Extract every field present in the document; leave fields genuinely absent as null. Resolve any 'See Attachment A(n)' cross-references into attachment_entries. Multiple layout variants (pre-2018 underline-style, OCA 3/2018 table-style) share the same data fields; A-1-only fields (decedent_prior_court_proceeding, surviving_cause_of_action, wrongful_death_parents) stay null on P-1.",
+  "properties": {
+    "court": {"type": "string", "description": "Court name, top-left. Usually 'Surrogate's Court of the State of New York'."},
+    "county": {"type": "string", "description": "County in which the petition is filed (e.g. 'KINGS', 'BRONX')."},
+    "file_no": {"type": "string", "description": "Court-assigned file/case number. Often blank or 'PENDING'; sometimes a value like '2025-3624/B'."},
+    "filing_fees": {
+      "type": "object",
+      "description": "Filing-fees box, top-right of page 1. Usually left blank by the petitioner (filled by the court clerk).",
+      "properties": {
+        "filing_fee_paid": {"type": "string", "description": "Filing fee paid amount."},
+        "certs": {"type": "string", "description": "Number/cost of certificates (Certs x2)."},
+        "bond_fee": {"type": "string", "description": "Bond fee amount."},
+        "receipt_no": {"type": "string", "description": "Receipt number."},
+        "no": {"type": "string", "description": "The 'No.' value in the fees box."}
+      }
+    },
+    "petition_type": {
+      "type": "object",
+      "description": "Checkbox group: what is being requested. Set true for each checked box.",
+      "properties": {
+        "letters_testamentary": {"type": "boolean", "description": "Letters Testamentary checkbox checked."},
+        "letters_of_trusteeship": {"type": "boolean", "description": "Letters of Trusteeship checkbox checked."},
+        "letters_of_administration_cta": {"type": "boolean", "description": "Letters of Administration c.t.a. ('with will annexed') checkbox checked. Only on P-1. Do NOT set true for a plain 'Administration' box on Form A-1 (intestacy, no will) — use 'administration' for that."},
+        "administration": {"type": "boolean", "description": "Form A-1 plain 'Administration' checkbox checked (intestacy, no will)."},
+        "limited_administration": {"type": "boolean", "description": "Form A-1 'Limited Administration' checkbox checked."},
+        "administration_with_limitations": {"type": "boolean", "description": "Form A-1 'Administration with Limitations' checkbox checked."},
+        "temporary_administration": {"type": "boolean", "description": "Temporary Administration checkbox checked."}
+      }
+    },
+    "decedent_name": {"type": "string", "description": "Full legal name of the deceased. Labelled 'WILL OF:' on page 1."},
+    "decedent_aka": {"type": "array", "description": "Alternate names / aliases (a/k/a). Zero or more.", "items": {"type": "string"}},
+    "decedent_date_of_death": {"type": "string", "description": "Date the decedent died (paragraph 2b)."},
+    "decedent_place_of_death": {"type": "string", "description": "Place of death — hospital/city or street address (paragraph 2c)."},
+    "decedent_domicile": {
+      "type": "object",
+      "description": "Decedent's last domicile (paragraph 2d).",
+      "properties": {
+        "street": {"type": "string"},
+        "city": {"type": "string", "description": "City/town/village."},
+        "county": {"type": "string"},
+        "state": {"type": "string"},
+        "zip": {"type": "string"}
+      }
+    },
+    "decedent_citizenship": {"type": "string", "description": "Citizenship of the decedent, e.g. 'United States' (paragraph 2e)."},
+    "decedent_prior_court_proceeding": {"type": "string", "description": "Form A-1 page 1 — answer to 'Was the decedent ever the subject of a supreme court proceeding to appoint a committee, conservator or guardian?'. Capture 'Yes'/'No' plus any details. null on forms without this question (e.g. P-1)."},
+    "petitioners": {
+      "type": "array",
+      "description": "One or more petitioners (paragraph 1). Each has the sub-fields below.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string", "description": "First / Middle / Last name of the petitioner (paragraph 1a)."},
+          "domicile": {"type": "string", "description": "Petitioner's domicile or principal office: street, city, state, zip, country."},
+          "mailing_address": {"type": "string", "description": "Mailing address if different from domicile. Often blank."},
+          "citizenship": {"type": "string", "description": "Petitioner's citizenship."},
+          "interest": {"type": "string", "description": "Why this petitioner is filing: 'Executor named in Will' or 'Other (Specify)' free text (e.g. 'Beneficiary/Granddaughter')."},
+          "phone": {"type": "string", "description": "Petitioner's telephone number. In pro se cases (no attorney) this is often hand-written in the signature/attorney block at the bottom of the petition or verification page — capture it here, NOT in attorney_block."},
+          "email": {"type": "string", "description": "Petitioner's email address. In pro se cases often hand-written in the signature area — capture it here, NOT in attorney_block."},
+          "is_attorney": {"type": "boolean", "description": "Whether the proposed Executor is an attorney (1b). true=Yes."},
+          "is_attorney_draftsperson": {"type": "boolean", "description": "Whether the proposed Executor is the attorney-draftsperson / affiliated attorney / employee thereof (1c)."},
+          "is_convicted_felon": {"type": "boolean", "description": "Whether the proposed Executor is a convicted felon or otherwise ineligible under SCPA 707 (1d)."}
+        }
+      }
+    },
+    "will_date": {"type": "string", "description": "Date the Last Will was signed by the decedent (paragraph 3)."},
+    "will_witnesses": {"type": "array", "description": "Names of all attesting witnesses to the Will (paragraph 3).", "items": {"type": "string"}},
+    "codicil_dates": {"type": "array", "description": "Zero or more codicil dates.", "items": {"type": "string"}},
+    "codicil_witnesses": {"type": "array", "description": "Witnesses to each codicil.", "items": {"type": "string"}},
+    "later_instruments": {"type": "string", "description": "Paragraph 4 — typically 'NONE'; otherwise any later will/codicil discovered."},
+    "distributee_classes": {
+      "type": "object",
+      "description": "Paragraph 5 — which classes of relatives survived. Each value: a count (number as text), 'NO' (none), or 'X' (skipped because an earlier class takes the estate).",
+      "properties": {
+        "spouse": {"type": "string", "description": "5a) surviving spouse."},
+        "children_issue": {"type": "string", "description": "5b) children / issue."},
+        "mother_father": {"type": "string", "description": "5c) mother / father."},
+        "siblings_nieces_nephews": {"type": "string", "description": "5d) siblings / nieces / nephews."},
+        "grandparents": {"type": "string", "description": "5e) grandparents."},
+        "aunts_uncles_first_cousins": {"type": "string", "description": "5f) aunts / uncles / first cousins."},
+        "first_cousins_once_removed": {"type": "string", "description": "5g) first cousins once removed."}
+      }
+    },
+    "distributees_full_age": {
+      "type": "array",
+      "description": "Paragraph 6(a) — distributees and primary executors of full age and sound mind.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name_relationship": {"type": "string", "description": "Name and relationship to decedent."},
+          "address": {"type": "string", "description": "Domicile / mailing address."},
+          "description": {"type": "string", "description": "Description of legacy/devise/other interest or nature of fiduciary status."}
+        }
+      }
+    },
+    "distributees_under_disability": {
+      "type": "array",
+      "description": "Paragraph 6(b) — distributees under a legal disability (minors, incapacitated). Often empty ('NONE').",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name_relationship": {"type": "string"},
+          "address": {"type": "string"},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "other_beneficiaries_full_age": {
+      "type": "array",
+      "description": "Paragraph 7(a) — successor executors, trustees, guardians, legatees, devisees, and other beneficiaries not listed in 6.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name_relationship": {"type": "string"},
+          "address": {"type": "string"},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "other_beneficiaries_under_disability": {
+      "type": "array",
+      "description": "Paragraph 7(b) — same as 7(a) but for persons under disability (minors with DOBs commonly here).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name_relationship": {"type": "string"},
+          "address": {"type": "string"},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "confidential_relationship": {"type": "string", "description": "Paragraph 8(a) — 'NONE' or description of a confidential relationship (attorney, accountant, doctor, clergy) between a beneficiary and the decedent."},
+    "other_interested_parties_disclaimer": {"type": "string", "description": "Paragraph 8(b) — boilerplate that no other persons/corporations are interested beyond those listed."},
+    "estate_value_range_low": {"type": "string", "description": "Paragraph 9(a) — 'greater than $X' lower bound of approximate gross testamentary estate."},
+    "estate_value_range_high": {"type": "string", "description": "Paragraph 9(a) — 'but less than $Y' upper bound."},
+    "estate_personal_property": {"type": "string", "description": "Dollar value of personal property."},
+    "estate_improved_real_property_ny": {"type": "string", "description": "Dollar value of improved real property in NY State."},
+    "estate_unimproved_real_property_ny": {"type": "string", "description": "Dollar value of unimproved real property in NY State."},
+    "estate_18_month_gross_rents": {"type": "string", "description": "Estimated gross rents for an 18-month period."},
+    "estate_total_value": {"type": "string", "description": "The summed 'Total' gross estate dollar amount when the form totals personal + real property (Form A-1 paragraph 3). null when not totalled."},
+    "estate_real_property_descriptions": {
+      "type": "array",
+      "description": "Description of each parcel of real property listed in the estate-value section (improved and unimproved). Capture full property address(es) and any hand-written annotation of property type. Empty array if no parcels described.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "address": {"type": "string", "description": "Full address of the parcel as written."},
+          "type": {"type": "string", "description": "Property-type annotation, often hand-written, e.g. 'Multi-family', 'Single Family', 'N/A'."},
+          "improved": {"type": "string", "description": "'improved', 'unimproved', or null if not indicated."}
+        }
+      }
+    },
+    "other_testamentary_assets": {"type": "string", "description": "Paragraph 9(b) — 'NONE' or description of other testamentary assets/causes of action."},
+    "surviving_cause_of_action": {"type": "string", "description": "Form A-1 paragraph 3(d) — 'NONE' (box checked) or a brief statement of any right of action that survived the decedent's death, including persons against whom it exists and any insurance carrier."},
+    "wrongful_death_parents": {"type": "string", "description": "Form A-1 paragraph 3(e) — only filled when the decedent is survived by a spouse and parent(s) with no issue and there is a wrongful-death claim; parent name(s) and address(es). Usually null/unchecked."},
+    "outstanding_debts_funeral_expenses": {"type": "string", "description": "Form A-1 paragraph 8 (P-1 has an analogous clause) — 'NONE' (box checked) or a description of outstanding debts or funeral expenses."},
+    "no_prior_probate_petition": {"type": "string", "description": "Statement that no prior probate/administration application has been made for this estate (A-1 paragraph 5; P-1 paragraph 10). IMPORTANT: do not just record 'NONE' — capture any narrative EXCEPTION the petitioner wrote here (e.g. a prior notice of probate that was filed, a purported will that was revoked/vacated, filing date, filing firm, court index number, referenced attachment like 'Attachment B')."},
+    "prior_probate_notice_details": {
+      "type": "object",
+      "description": "Structured capture of any prior probate/administration proceeding mentioned in the petition. Leave sub-fields null when there is genuinely no prior proceeding.",
+      "properties": {
+        "notice_filed_date": {"type": "string", "description": "Date a prior notice of probate / application was filed."},
+        "filing_party": {"type": "string", "description": "Party or firm that made the prior filing (e.g. 'St. Clair & Associates, PLLC')."},
+        "purported_will_date": {"type": "string", "description": "Date of the purported will referenced."},
+        "disposition": {"type": "string", "description": "What happened to it, e.g. 'revoked and vacated'."},
+        "deciding_judge": {"type": "string", "description": "Judge who decided/ordered, if named."},
+        "court_index_number": {"type": "string", "description": "Court index/case number, e.g. '100241/2018'."},
+        "attachment_reference": {"type": "string", "description": "Any attachment referenced for the prior proceeding, e.g. 'Attachment B (Decision Excerpt) at Page 9'."}
+      }
+    },
+    "letters_testamentary_to": {"type": "array", "description": "Person(s) requested to receive Letters Testamentary.", "items": {"type": "string"}},
+    "letters_of_trusteeship_to": {"type": "array", "description": "Person(s) requested to receive Letters of Trusteeship, including 'f/b/o' beneficiaries.", "items": {"type": "string"}},
+    "letters_of_administration_cta_to": {"type": "array", "description": "Person(s) requested to receive Letters of Administration c.t.a.", "items": {"type": "string"}},
+    "further_relief": {"type": "string", "description": "Optional checkbox + free text for further relief sought (e.g. 'Revoke Voluntary Administration')."},
+    "petition_signature_date": {"type": "string", "description": "Date the petition was signed by the petitioner(s)."},
+    "petitioner_signatures": {
+      "type": "array",
+      "description": "Signature and printed name for each petitioner (and corporate petitioner block if present).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "signature": {"type": "string", "description": "Signature text/printed name as written."},
+          "print_name": {"type": "string", "description": "Printed name."},
+          "title": {"type": "string", "description": "Title of officer if a corporate petitioner."},
+          "corporate_petitioner_name": {"type": "string", "description": "Name of corporate petitioner, if any."}
+        }
+      }
+    },
+    "verification_state": {"type": "string", "description": "State in which the verification/oath was sworn (usually New York; can be petitioner's home state)."},
+    "verification_county": {"type": "string", "description": "County in which the verification/oath was sworn."},
+    "verification_clause": {"type": "string", "description": "Boilerplate paragraph 1 — petitioner swears the petition is true."},
+    "oath_role": {"type": "string", "description": "Checkbox: 'Executor' / 'Administrator c.t.a.' / 'Trustee' — the fiduciary role being sworn into."},
+    "designation_of_clerk": {"type": "string", "description": "Boilerplate paragraph 3 — designates the Surrogate's Court Clerk for service of process."},
+    "verification_domicile": {"type": "string", "description": "Petitioner's domicile address as repeated on the verification page."},
+    "verification_signature_and_date": {"type": "string", "description": "Petitioner's signature, printed name, and date of swearing."},
+    "notary_public": {
+      "type": "object",
+      "description": "Notary block (often a stamp/seal).",
+      "properties": {
+        "name": {"type": "string", "description": "Notary's printed name / signature."},
+        "registration_number": {"type": "string"},
+        "county_of_qualification": {"type": "string"},
+        "commission_expiration": {"type": "string"}
+      }
+    },
+    "attorney_block": {
+      "type": "object",
+      "description": "Bottom of verification page — attorney details. Filled ONLY when an attorney represents the petitioner. Leave all sub-fields null when the petitioner is pro se (a hand-written phone/email in the signature area of a pro se filing belongs in petitioners[].phone / petitioners[].email, NOT here).",
+      "properties": {
+        "signature": {"type": "string", "description": "Signature of attorney."},
+        "print_name": {"type": "string", "description": "Printed attorney name."},
+        "firm_name": {"type": "string"},
+        "address": {"type": "string", "description": "Address of attorney."},
+        "phone": {"type": "string", "description": "Attorney's telephone number."},
+        "email": {"type": "string", "description": "Attorney's email address."}
+      }
+    },
+    "rider_pages": {"type": "string", "description": "Note any supplemental/rider/continuation sheets or lettered Attachments attached (e.g. 'Rider to Question 6(a)', 'Attachment A', 'Attachment B'). 'NONE' if absent. The full resolved content goes in attachment_entries."},
+    "attachment_entries": {
+      "type": "array",
+      "description": "All lettered-attachment items resolved to their full content. When a distributee/beneficiary row says 'See Attachment A(n)', expand the matching attachment item here so no data is left as a bare cross-reference. Also capture narrative attachments (e.g. a court-decision excerpt). Empty array if there are no attachments.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {"type": "string", "description": "Attachment label, e.g. 'Attachment A'."},
+          "item": {"type": "string", "description": "Sub-item identifier, e.g. 'A(1)', 'A(2)'."},
+          "name": {"type": "string", "description": "Person name in the item, if any."},
+          "relationship": {"type": "string", "description": "Relationship to decedent, including predeceased ancestor name + DOD and any a/k/a."},
+          "text": {"type": "string", "description": "Full text of the item / narrative content if it is not a simple person entry."}
+        }
+      }
+    },
+    "continuation_petitioner_2": {"type": "string", "description": "Present in multi-petitioner 3/2018 filings: a 'Petitioner #2 continued' page. Note its presence/content, or 'NONE'."}
+  },
+  "required": ["court", "county", "decedent_name", "petitioners"]
+}

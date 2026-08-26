@@ -1,0 +1,6 @@
+local.env
+*.log
+*.pid
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
