@@ -1,0 +1,9 @@
+=== workers=4 docs=4 ===
+    131.3s  (32.83s/doc, 1.8 docs/min, failed=0)
+=== workers=8 docs=8 ===
+    149.6s  (18.70s/doc, 3.2 docs/min, failed=0)
+=== workers=16 docs=16 ===
+    395.0s  (24.69s/doc, 2.4 docs/min, failed=0)
+=== workers=24 docs=24 ===
+    478.2s  (19.93s/doc, 3.0 docs/min, failed=0)
+=== workers=32 docs=32 ===

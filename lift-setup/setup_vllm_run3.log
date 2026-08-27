@@ -1,0 +1,5 @@
+[1;36m==>[0m weights already on volume: /workspace/hf_cache
+[1;36m==>[0m weights already on container disk: /home/claudeuser/lift/hf_cache
+[1;36m==>[0m local.env exists — leaving your settings untouched
+[1;36m==>[0m GPU 15GB -> max-num-batched-tokens=1024 max-num-seqs=8
+[1;36m==>[0m driver 570.x is older than 580 needed by torch CUDA 13 — installing forward-compat libs

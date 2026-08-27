@@ -1,0 +1,19 @@
+[1;36m==>[0m target root: /home/claudeuser/lift
+    GPU: NVIDIA RTX 2000 Ada Generation, 16380 MiB, 570.172.08
+[1;36m==>[0m uv already present (uv 0.12.6 (x86_64-unknown-linux-gnu))
+[1;36m==>[0m venv exists: /home/claudeuser/lift/env
+[1;36m==>[0m venv exists: /home/claudeuser/lift/vllm-env
+[1;36m==>[0m installing lift client  (requirements.txt)
+[1;36m==>[0m installing web UI + API (requirements-api.txt)
+[1;36m==>[0m installing vLLM server (requirements-vllm.txt)
+[1;36m==>[0m verifying
+    lift        ok
+    vllm 0.28.0 / torch 2.13.0+cu130  ok
+    Qwen3_5ForConditionalGeneration supported  ok
+
+[1;32m✓[0m libraries installed.
+    lift venv : /home/claudeuser/lift/env
+    vllm venv : /home/claudeuser/lift/vllm-env
+    hf backend: not installed (use --with-hf)
+
+Next:  ./setup_lift_vllm.sh     then  ./run_app.sh   (UI on :7860)

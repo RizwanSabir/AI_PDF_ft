@@ -1,0 +1,10 @@
+UI on http://0.0.0.0:7860  (model is loaded from the page, not at startup)
+/home/claudeuser/lift/env/lib/python3.12/site-packages/pydantic/main.py:1828: UserWarning: Field name "schema" in "Body_extract_api_extract_post" shadows an attribute in parent "BaseModel"
+  return meta(
+INFO:     Started server process [12129]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:7860 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53152 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     100.64.1.65:50106 - "GET / HTTP/1.1" 200 OK
+INFO:     100.64.1.64:46934 - "GET / HTTP/1.1" 200 OK

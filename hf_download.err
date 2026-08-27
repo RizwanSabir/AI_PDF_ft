@@ -1,0 +1,15 @@
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Still waiting to acquire lock on /workspace/hf_cache/hub/.locks/models--datalab-to--lift/2120a52a4b5615ad9b9f0f49d55fd7bd5f7272c8d38b399a383bfa71869b91f2.lock (elapsed: 10.0 seconds)
+Still waiting to acquire lock on /workspace/hf_cache/hub/.locks/models--datalab-to--lift/2120a52a4b5615ad9b9f0f49d55fd7bd5f7272c8d38b399a383bfa71869b91f2.lock (elapsed: 20.1 seconds)
+Still waiting to acquire lock on /workspace/hf_cache/hub/.locks/models--datalab-to--lift/2120a52a4b5615ad9b9f0f49d55fd7bd5f7272c8d38b399a383bfa71869b91f2.lock (elapsed: 30.1 seconds)
+Still waiting to acquire lock on /workspace/hf_cache/hub/.locks/models--datalab-to--lift/2120a52a4b5615ad9b9f0f49d55fd7bd5f7272c8d38b399a383bfa71869b91f2.lock (elapsed: 40.1 seconds)
+Still waiting to acquire lock on /workspace/hf_cache/hub/.locks/models--datalab-to--lift/2120a52a4b5615ad9b9f0f49d55fd7bd5f7272c8d38b399a383bfa71869b91f2.lock (elapsed: 50.2 seconds)
+Still waiting to acquire lock on /workspace/hf_cache/hub/.locks/models--datalab-to--lift/2120a52a4b5615ad9b9f0f49d55fd7bd5f7272c8d38b399a383bfa71869b91f2.lock (elapsed: 60.2 seconds)
+Still waiting to acquire lock on /workspace/hf_cache/hub/.locks/models--datalab-to--lift/2120a52a4b5615ad9b9f0f49d55fd7bd5f7272c8d38b399a383bfa71869b91f2.lock (elapsed: 70.2 seconds)
+Still waiting to acquire lock on /workspace/hf_cache/hub/.locks/models--datalab-to--lift/2120a52a4b5615ad9b9f0f49d55fd7bd5f7272c8d38b399a383bfa71869b91f2.lock (elapsed: 80.2 seconds)
+Still waiting to acquire lock on /workspace/hf_cache/hub/.locks/models--datalab-to--lift/2120a52a4b5615ad9b9f0f49d55fd7bd5f7272c8d38b399a383bfa71869b91f2.lock (elapsed: 90.3 seconds)
+Still waiting to acquire lock on /workspace/hf_cache/hub/.locks/models--datalab-to--lift/2120a52a4b5615ad9b9f0f49d55fd7bd5f7272c8d38b399a383bfa71869b91f2.lock (elapsed: 100.3 seconds)
+Still waiting to acquire lock on /workspace/hf_cache/hub/.locks/models--datalab-to--lift/2120a52a4b5615ad9b9f0f49d55fd7bd5f7272c8d38b399a383bfa71869b91f2.lock (elapsed: 110.3 seconds)
+Still waiting to acquire lock on /workspace/hf_cache/hub/.locks/models--datalab-to--lift/2120a52a4b5615ad9b9f0f49d55fd7bd5f7272c8d38b399a383bfa71869b91f2.lock (elapsed: 120.4 seconds)
+Fetching 15 files:  93%|█████████▎| 14/15 [02:01<00:08,  8.70s/it]
+
+Aborted!

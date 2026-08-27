@@ -1,0 +1,5 @@
+# Web UI + API (served together on port 7860 from $LIFT_ROOT/env).
+# Deliberately light: the UI talks to the vLLM server over HTTP, so it needs no torch.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9

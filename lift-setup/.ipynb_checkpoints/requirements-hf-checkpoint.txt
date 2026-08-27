@@ -1,0 +1,3 @@
+# OPTIONAL local-inference backend (--method hf). Pulls torch + transformers (~7GB).
+# Only needed if you want to run without the vLLM server. Install with: ./setup.sh --with-hf
+lift-pdf[hf]==0.1.1

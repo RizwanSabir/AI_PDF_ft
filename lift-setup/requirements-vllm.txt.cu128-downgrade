@@ -1,0 +1,22 @@
+# vLLM server venv ($LIFT_ROOT/vllm-env).
+#
+# DRIVER CONSTRAINT: vllm 0.28.0 hard-pins torch==2.13.0, which ships CUDA 13.0
+# only. This pod's driver is 570.172.08 = CUDA 12.8, so cu130 torch aborts at
+# engine init with "The NVIDIA driver on your system is too old (found version
+# 12080)". There is no torch 2.13.0+cu128 build; cu128 tops out at torch 2.11.0.
+#
+# vllm 0.26.0 is the newest release pinning torch==2.11.0, and it still registers
+# Qwen3_5ForConditionalGeneration (the architecture of datalab-to/lift), so it is
+# the highest version that runs on a CUDA 12.8 driver.
+#
+# On a pod with a 580+ driver, revert to requirements-vllm.txt.bak (vllm==0.28.0).
+#
+# ninja/cmake are REQUIRED at runtime: vLLM JIT-compiles a Triton kernel during
+# KV-cache profiling and dies with "FileNotFoundError: 'ninja'" if absent.
+--extra-index-url https://download.pytorch.org/whl/cu128
+vllm==0.26.0
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+torchaudio==2.11.0+cu128
+ninja
+cmake

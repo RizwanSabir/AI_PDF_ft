@@ -1,0 +1,38 @@
+Using Python 3.12.14 environment at: /home/claudeuser/lift/vllm-env
+Resolved 195 packages in 200ms
+Uninstalled 17 packages in 1.82s
+Installed 17 packages in 1.67s
+ - apache-tvm-ffi==0.1.10
+ + apache-tvm-ffi==0.1.11
+ - cuda-bindings==12.9.7
+ + cuda-bindings==13.3.1
+ - cuda-python==12.9.7
+ + cuda-python==13.3.1
+ - cuda-toolkit==12.8.1
+ + cuda-toolkit==13.0.3.0
+ - flashinfer-python==0.6.14
+ + flashinfer-python==0.6.16.post3
+ - humming-kernels==0.1.10
+ + humming-kernels==0.1.12
+ - nvidia-cutlass-dsl==4.6.0
+ + nvidia-cutlass-dsl==4.6.2
+ - nvidia-cutlass-dsl-libs-base==4.6.0
+ + nvidia-cutlass-dsl-libs-base==4.6.2
+ - nvidia-cutlass-dsl-libs-core==4.6.0
+ + nvidia-cutlass-dsl-libs-core==4.6.2
+ - nvidia-cutlass-dsl-libs-cu12==4.6.0
+ + nvidia-cutlass-dsl-libs-cu12==4.6.2
+ - nvidia-cutlass-dsl-libs-cu13==4.6.0
+ + nvidia-cutlass-dsl-libs-cu13==4.6.2
+ - quack-kernels==0.6.3
+ + quack-kernels==0.6.4
+ - tilelang==0.1.9
+ + tilelang==0.1.12
+ - torch==2.11.0+cu128
+ + torch==2.13.0
+ - torchvision==0.26.0+cu128
+ + torchvision==0.28.0
+ - triton==3.6.0
+ + triton==3.7.1
+ - vllm==0.26.0
+ + vllm==0.28.0

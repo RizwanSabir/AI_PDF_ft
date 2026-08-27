@@ -1,0 +1,62 @@
+[1;36m==>[0m target root: /home/claudeuser/lift
+    GPU: NVIDIA A40, 46068 MiB, 580.159.04
+[1;36m==>[0m installing uv
+[1;36m==>[0m creating venv /home/claudeuser/lift/env (python 3.12)
+Downloading cpython-3.12.14-linux-x86_64-gnu (download) (32.5MiB)
+ Downloaded cpython-3.12.14-linux-x86_64-gnu (download)
+Using CPython 3.12.14
+Creating virtual environment at: /home/claudeuser/lift/env
+Activate with: source /home/claudeuser/lift/env/bin/activate
+[1;36m==>[0m creating venv /home/claudeuser/lift/vllm-env (python 3.12)
+Using CPython 3.12.14
+Creating virtual environment at: /home/claudeuser/lift/vllm-env
+Activate with: source /home/claudeuser/lift/vllm-env/bin/activate
+[1;36m==>[0m installing lift client  (requirements.txt)
+[1;36m==>[0m installing vLLM server (requirements-vllm.txt)
+[1;36m==>[0m verifying
+    lift        ok
+    vllm 0.28.0 / torch 2.13.0+cu130  ok
+    Qwen3_5ForConditionalGeneration supported  ok
+
+[1;32m✓[0m libraries installed.
+    lift venv : /home/claudeuser/lift/env
+    vllm venv : /home/claudeuser/lift/vllm-env
+    hf backend: not installed (use --with-hf)
+
+Next:  ./setup_lift_vllm.sh
+[1;36m==>[0m downloading datalab-to/lift via Xet -> /workspace/hf_cache (~19GB, one time)
+[1;36m==>[0m copying weights to container disk (fast local reads)
+[1;36m==>[0m writing /workspace/local.env
+[1;36m==>[0m GPU 44GB -> max-num-batched-tokens=4096 max-num-seqs=32
+[1;36m==>[0m starting vLLM (first boot compiles kernels; typically 3-5 min)
+[1;36m==>[0m server ready in 271s (pid 14424)
+[1;36m==>[0m test extraction: A.pdf
+lift CLI - Starting extraction
+Input: /workspace/PDFS/A.pdf
+Output: /workspace/out_setup_test
+Method: vllm
+
+Loading model with method 'vllm'...
+Model loaded successfully.
+
+Found 1 file(s) to process.
+
+[1/1] Processing: A.pdf
+  Loaded 9 page(s)
+  Saved: /workspace/out_setup_test/A.json
+  Completed: A.pdf
+
+Processing complete. Results saved to: /workspace/out_setup_test
+    pages=9 tokens=2333 fields=128/174 populated  in 82s
+[1;36m==>[0m output: /workspace/out_setup_test
+
+[1;32m✓[0m lift + vLLM ready.
+    server   : http://127.0.0.1:8000/v1   (pid 14424, log /workspace/vllm_server.log)
+    stop     : /home/claudeuser/lift/stop_vllm.sh
+
+  single file (sequential):
+    cd /workspace && /home/claudeuser/lift/env/bin/lift_extract in.pdf ./out --schema schema.json --method vllm
+
+  many files (concurrent — ~8x faster; the stock CLI sends one doc at a time):
+    cd /workspace && /home/claudeuser/lift/env/bin/python /home/claudeuser/lift/batch_extract.py PDFS ./out \
+        --schema schema.json --workers 8 --chunk 40

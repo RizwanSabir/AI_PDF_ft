@@ -1,0 +1,27 @@
+=== GPU ===
+name, memory.total [MiB], driver_version, compute_cap, pcie.link.gen.max, pcie.link.width.max
+NVIDIA RTX 2000 Ada Generation, 16380 MiB, 570.172.08, 8.9, 4, 8
+
+=== CPU ===
+CPU(s):                               48
+Model name:                           AMD EPYC 7352 24-Core Processor
+Thread(s) per core:                   2
+Core(s) per socket:                   24
+Socket(s):                            1
+CPU max MHz:                          2300.0000
+
+=== RAM ===
+               total        used        free      shared  buff/cache   available
+Mem:             251          70          79           0         101         178
+
+=== disks ===
+Filesystem                  Size  Used Avail Use% Mounted on
+overlay                     150G   30G  121G  20% /
+mfs#euro-3.runpod.net:9421  2.0P  1.1P  911T  54% /workspace
+
+=== versions ===
+vllm 0.28.0
+torch 2.13.0+cu130
+cuda 13.0
+lift ?
+lift-pdf 0.1.1

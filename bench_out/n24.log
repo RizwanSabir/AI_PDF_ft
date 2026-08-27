@@ -1,0 +1,3 @@
+24 file(s), workers=24, chunk=24
+  chunk 1: 24 docs in 472.7s (19.7s/doc)
+TOTAL 24 docs in 476.9s (19.9s/doc), 0 failed

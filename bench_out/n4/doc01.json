@@ -1,0 +1,186 @@
+{
+  "court": "SURROGATE'S COURT OF THE STATE OF NEW YORK",
+  "county": "KINGS",
+  "file_no": "16070-55/A",
+  "filing_fees": {
+    "filing_fee_paid": "$ 1,250.00",
+    "certs": "$ 12.00",
+    "bond_fee": null,
+    "receipt_no": null,
+    "no": null
+  },
+  "petition_type": {
+    "letters_testamentary": false,
+    "letters_of_trusteeship": false,
+    "letters_of_administration_cta": false,
+    "administration": true,
+    "limited_administration": false,
+    "administration_with_limitations": false,
+    "temporary_administration": false
+  },
+  "decedent_name": "Thomas Torre",
+  "decedent_aka": [
+    "Tomaso Torre"
+  ],
+  "decedent_date_of_death": "May 14, 1947",
+  "decedent_place_of_death": "201 Jackson Street, Brooklyn, New York 11211",
+  "decedent_domicile": {
+    "street": "201 Jackson Street",
+    "city": "Brooklyn",
+    "county": "Kings",
+    "state": "New York",
+    "zip": "11211"
+  },
+  "decedent_citizenship": "United States",
+  "decedent_prior_court_proceeding": "No",
+  "petitioners": [
+    {
+      "name": "Thomas Torre",
+      "domicile": "207 Palmdale Lane, Bluffton, South Carolina 29909, United States",
+      "mailing_address": null,
+      "citizenship": "United States",
+      "interest": "Administrator of post-deceased distributee's estate (Michael Torre) (Grandson of decedent)",
+      "phone": "(843) 505-6445",
+      "email": null,
+      "is_attorney": false,
+      "is_attorney_draftsperson": null,
+      "is_convicted_felon": false
+    }
+  ],
+  "will_date": null,
+  "will_witnesses": [],
+  "codicil_dates": [],
+  "codicil_witnesses": [],
+  "later_instruments": "none has been found",
+  "distributee_classes": {
+    "spouse": "NO",
+    "children_issue": "10",
+    "mother_father": "X",
+    "siblings_nieces_nephews": "X",
+    "grandparents": "X",
+    "aunts_uncles_first_cousins": "X",
+    "first_cousins_once_removed": "X"
+  },
+  "distributees_full_age": [
+    {
+      "name_relationship": "Anthony J. Torre (DOD: 5/24/1993) - Son",
+      "address": null,
+      "description": "See Schedule D(a) attached"
+    },
+    {
+      "name_relationship": "Michael N. Torre (DOD: 8/23/1965) - Son",
+      "address": null,
+      "description": "See Schedule D(a) attached"
+    },
+    {
+      "name_relationship": "Rose Torre (DOD: October 1984) - Daughter",
+      "address": null,
+      "description": "See Schedule D(a) attached"
+    },
+    {
+      "name_relationship": "Angelina Torre (DOD: 2/27/2001) - Daughter",
+      "address": null,
+      "description": "See Schedule D(a) attached"
+    },
+    {
+      "name_relationship": "Joseph Torre (DOD: September 1976) - Son",
+      "address": null,
+      "description": "See Schedule D(a) attached"
+    },
+    {
+      "name_relationship": "Frank V. Torre (DOD: April 3, 1991) - Son",
+      "address": null,
+      "description": "See Schedule D(a) attached"
+    },
+    {
+      "name_relationship": "Thomas Carmine Torre (DOD: 3/1/1999) - Son",
+      "address": null,
+      "description": "See Schedule D(a) attached"
+    },
+    {
+      "name_relationship": "Salvatore Torre (DOD: September 1981) - Son",
+      "address": null,
+      "description": "See Schedule D(a) attached"
+    },
+    {
+      "name_relationship": "Maria R. Torre (DOD: December 25, 2007) - Daughter",
+      "address": null,
+      "description": "See Schedule D(a) attached"
+    },
+    {
+      "name_relationship": "Rocco Torre (DOD: December 1987) - Son",
+      "address": null,
+      "description": "See Schedule D(a) attached"
+    }
+  ],
+  "distributees_under_disability": [],
+  "other_beneficiaries_full_age": [],
+  "other_beneficiaries_under_disability": [],
+  "confidential_relationship": null,
+  "other_interested_parties_disclaimer": "There are no other persons interested in this proceeding other than those hereinbefore mentioned.",
+  "estate_value_range_low": null,
+  "estate_value_range_high": null,
+  "estate_personal_property": "$ 0.00",
+  "estate_improved_real_property_ny": "$ 1,000,000.00",
+  "estate_unimproved_real_property_ny": "$ 0.00",
+  "estate_18_month_gross_rents": "$ 180,000.00",
+  "estate_total_value": "$ 1,000,000.00",
+  "estate_real_property_descriptions": [
+    {
+      "address": "201 Jackson Street, Brooklyn, New York",
+      "type": null,
+      "improved": "improved"
+    }
+  ],
+  "other_testamentary_assets": "None",
+  "surviving_cause_of_action": "None",
+  "wrongful_death_parents": null,
+  "outstanding_debts_funeral_expenses": "None",
+  "no_prior_probate_petition": "A search of the records of this Court shows that no application has ever been made for letters of administration upon the estate of the decedent or for the probate of a will of the decedent, and your petitioner is informed and verily believes that no such application ever has been made to the Surrogate's Court of any other county of this state.",
+  "prior_probate_notice_details": {
+    "notice_filed_date": null,
+    "filing_party": null,
+    "purported_will_date": null,
+    "disposition": null,
+    "deciding_judge": null,
+    "court_index_number": null,
+    "attachment_reference": null
+  },
+  "letters_testamentary_to": [],
+  "letters_of_trusteeship_to": [],
+  "letters_of_administration_cta_to": [],
+  "further_relief": null,
+  "petition_signature_date": "4/24/18",
+  "petitioner_signatures": [
+    {
+      "signature": "Thomas Torre",
+      "print_name": "Thomas Torre",
+      "title": null,
+      "corporate_petitioner_name": null
+    }
+  ],
+  "verification_state": "SOUTH CAROLINA",
+  "verification_county": "Beaufort",
+  "verification_clause": "I, the undersigned, the petitioner named in the foregoing petition, being duly sworn, say:",
+  "oath_role": "Administrator",
+  "designation_of_clerk": "I do hereby designate the Clerk of the Surrogate's Court of Kings County, and his/her successor in office, as a person on whom service of any process, issuing from such Surrogate's Court may be made in like manner and with like effect as if it were served personally upon me, whenever I cannot be found and served within the State of New York after due diligence used.",
+  "verification_domicile": "207 Palmdale Lane, Bluffton, South Carolina 29909",
+  "verification_signature_and_date": "On the 24th day of April, 2018, before me personally came Thomas Torre",
+  "notary_public": {
+    "name": "Andrew C. Ellsworth",
+    "registration_number": null,
+    "county_of_qualification": "Beaufort",
+    "commission_expiration": "03/25/2025"
+  },
+  "attorney_block": {
+    "signature": "Andrew C. Ellsworth",
+    "print_name": "Andrew C. Ellsworth",
+    "firm_name": "Craco & Ellsworth, LLP",
+    "address": "7 High Street, Suite 200, Huntington, New York 11743",
+    "phone": "(631) 271-5000",
+    "email": null
+  },
+  "rider_pages": null,
+  "attachment_entries": [],
+  "continuation_petitioner_2": null
+}

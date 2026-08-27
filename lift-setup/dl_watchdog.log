@@ -1,0 +1,3 @@
+[23:50:18] attempt 1: adopting running downloader (pid 4844)
+[23:50:48]   no progress for 30s (need 300s to trigger restart)
+[23:50:48] attempt 1 ended without complete weights; retrying

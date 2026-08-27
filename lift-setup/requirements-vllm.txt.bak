@@ -1,0 +1,7 @@
+# vLLM server venv ($LIFT_ROOT/vllm-env). 0.28.0 supports Qwen3_5ForConditionalGeneration,
+# which is the architecture of datalab-to/lift.
+# ninja/cmake are REQUIRED at runtime: vLLM JIT-compiles a Triton kernel during KV-cache
+# profiling and dies with "FileNotFoundError: 'ninja'" if they are not on PATH.
+vllm==0.28.0
+ninja
+cmake
