@@ -1,0 +1,3 @@
+32 file(s), workers=32, chunk=32
+  chunk 1: 32 docs in 131.6s (4.1s/doc)
+TOTAL 32 docs in 135.7s (4.2s/doc), 0 failed

@@ -1,0 +1,3 @@
+8 file(s), workers=8, chunk=8
+  chunk 1: 8 docs in 82.9s (10.4s/doc)
+TOTAL 8 docs in 84.0s (10.5s/doc), 0 failed

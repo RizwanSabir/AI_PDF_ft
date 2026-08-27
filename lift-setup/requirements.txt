@@ -1,0 +1,6 @@
+# lift client + Xet-accelerated model downloads.
+# Installed into $LIFT_ROOT/env (Python 3.12 — lift-pdf requires >=3.12).
+# NOTE: the vLLM *server* lives in a separate venv (requirements-vllm.txt) because
+# it pins its own torch build; mixing them in one venv causes torch conflicts.
+lift-pdf==0.1.1
+huggingface_hub[cli,hf_xet]>=1.28.0

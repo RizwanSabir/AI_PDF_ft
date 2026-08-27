@@ -1,0 +1,3 @@
+4 file(s), workers=4, chunk=4
+  chunk 1: 4 docs in 81.0s (20.2s/doc)
+TOTAL 4 docs in 81.7s (20.4s/doc), 0 failed

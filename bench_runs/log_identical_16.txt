@@ -1,0 +1,3 @@
+16 file(s), workers=16, chunk=16
+  chunk 1: 16 docs in 97.8s (6.1s/doc)
+TOTAL 16 docs in 99.8s (6.2s/doc), 0 failed

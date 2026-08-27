@@ -1,0 +1,39 @@
+[1;36m==>[0m weights already on volume: /workspace/hf_cache
+[1;36m==>[0m weights already on container disk: /home/claudeuser/lift/hf_cache
+[1;36m==>[0m local.env exists — leaving your settings untouched
+[1;36m==>[0m GPU 44GB -> max-num-batched-tokens=4096 max-num-seqs=32
+[1;36m==>[0m CUDA forward-compat already present: /home/claudeuser/lift/cuda-compat/usr/local/cuda-13.0/compat
+    CUDA ok via forward-compat: NVIDIA A40
+[1;36m==>[0m starting vLLM (first boot compiles kernels; typically 3-5 min)
+[1;36m==>[0m server ready in 271s (pid 3994)
+[1;36m==>[0m test extraction: A.pdf
+lift CLI - Starting extraction
+Input: /workspace/PDFS/A.pdf
+Output: /workspace/out_setup_test
+Method: vllm
+
+Loading model with method 'vllm'...
+Model loaded successfully.
+
+Found 1 file(s) to process.
+
+[1/1] Processing: A.pdf
+  Loaded 9 page(s)
+  Saved: /workspace/out_setup_test/A.json
+  Completed: A.pdf
+
+Processing complete. Results saved to: /workspace/out_setup_test
+    pages=9 tokens=2333 fields=128/174 populated  in 81s
+[1;36m==>[0m output: /workspace/out_setup_test
+
+[1;32m✓[0m lift + vLLM ready.
+    server   : http://127.0.0.1:8000/v1   (pid 3994, log /workspace/vllm_server.log)
+    stop     : /home/claudeuser/lift/stop_vllm.sh
+    web UI   : ./run_app.sh   -> http://<pod>:7860
+
+  single file (sequential):
+    /home/claudeuser/lift/lift_extract in.pdf ./out --schema schema.json --method vllm
+
+  many files (concurrent — ~8x faster; the stock CLI sends one doc at a time):
+    /home/claudeuser/lift/env/bin/python /home/claudeuser/lift/batch_extract.py PDFS ./out \
+        --schema schema.json --workers 8 --chunk 40

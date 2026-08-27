@@ -1,0 +1,147 @@
+{
+  "court": "SURROGATE'S COURT OF THE STATE OF NEW YORK",
+  "county": "KINGS",
+  "file_no": "2016-3093/A",
+  "filing_fees": {
+    "filing_fee_paid": null,
+    "certs": null,
+    "bond_fee": null,
+    "receipt_no": null,
+    "no": null
+  },
+  "petition_type": {
+    "letters_testamentary": false,
+    "letters_of_trusteeship": false,
+    "letters_of_administration_cta": false,
+    "administration": true,
+    "limited_administration": false,
+    "administration_with_limitations": false,
+    "temporary_administration": false
+  },
+  "decedent_name": "WILLIAM J. EVENSEN",
+  "decedent_aka": [
+    "WILLIAM JOSEPH EVENSEN",
+    "WILLIAM EVENSEN"
+  ],
+  "decedent_date_of_death": "05/30/16",
+  "decedent_place_of_death": "New York City",
+  "decedent_domicile": {
+    "street": "52 Dictum Court",
+    "city": "Brooklyn",
+    "county": "Kings",
+    "state": "New York",
+    "zip": "11229"
+  },
+  "decedent_citizenship": "U.S.A.",
+  "decedent_prior_court_proceeding": "No",
+  "petitioners": [
+    {
+      "name": "MURIEL EVENSEN",
+      "domicile": "52 Dictum Court Brooklyn NY 11229",
+      "mailing_address": null,
+      "citizenship": "U.S.A.",
+      "interest": "mother",
+      "phone": null,
+      "email": null,
+      "is_attorney": false,
+      "is_attorney_draftsperson": false,
+      "is_convicted_felon": false
+    }
+  ],
+  "will_date": null,
+  "will_witnesses": [],
+  "codicil_dates": [],
+  "codicil_witnesses": [],
+  "later_instruments": "none has been found",
+  "distributee_classes": {
+    "spouse": "NO",
+    "children_issue": "NO",
+    "mother_father": "1",
+    "siblings_nieces_nephews": "X",
+    "grandparents": "X",
+    "aunts_uncles_first_cousins": "X",
+    "first_cousins_once_removed": "X"
+  },
+  "distributees_full_age": [
+    {
+      "name_relationship": "MURIEL EVENSEN mother",
+      "address": "52 Dictum Court Brooklyn, NY 11229",
+      "description": null
+    }
+  ],
+  "distributees_under_disability": [],
+  "other_beneficiaries_full_age": [],
+  "other_beneficiaries_under_disability": [],
+  "confidential_relationship": "NONE",
+  "other_interested_parties_disclaimer": "There are no other persons interested in this proceeding other than those hereinbefore mentioned.",
+  "estate_value_range_low": null,
+  "estate_value_range_high": null,
+  "estate_personal_property": "$ 12,000.00",
+  "estate_improved_real_property_ny": "$ 275,000.00",
+  "estate_unimproved_real_property_ny": null,
+  "estate_18_month_gross_rents": "0",
+  "estate_total_value": null,
+  "estate_real_property_descriptions": [
+    {
+      "address": "52 Dictum Court, Bklyn NY",
+      "type": null,
+      "improved": "improved"
+    },
+    {
+      "address": "41 Bevy Court, Brooklyn, NY",
+      "type": null,
+      "improved": "improved"
+    }
+  ],
+  "other_testamentary_assets": "NONE",
+  "surviving_cause_of_action": "NONE",
+  "wrongful_death_parents": null,
+  "outstanding_debts_funeral_expenses": "NONE",
+  "no_prior_probate_petition": "A search of the records of this Court shows that no application has ever been made for letters of administration upon the estate of the decedent or for the probate of a will of the decedent, and your petitioner is informed and verily believes that no such application ever has been made to the Surrogate's Court of any other county of this state.",
+  "prior_probate_notice_details": {
+    "notice_filed_date": null,
+    "filing_party": null,
+    "purported_will_date": null,
+    "disposition": null,
+    "deciding_judge": null,
+    "court_index_number": null,
+    "attachment_reference": null
+  },
+  "letters_testamentary_to": [],
+  "letters_of_trusteeship_to": [],
+  "letters_of_administration_cta_to": [],
+  "further_relief": "and that Voluntary Letters of Administration heretofore issued be revoked.",
+  "petition_signature_date": "02/25/17",
+  "petitioner_signatures": [
+    {
+      "signature": "MURIEL EVENSEN",
+      "print_name": "MURIEL EVENSEN",
+      "title": null,
+      "corporate_petitioner_name": null
+    }
+  ],
+  "verification_state": "NEW YORK",
+  "verification_county": "KINGS",
+  "verification_clause": "I, the undersigned the petitioner named in the foregoing petition, being duly sworn, say:",
+  "oath_role": "Administrator",
+  "designation_of_clerk": "I do hereby designate the Clerk of the Surrogate's Court of Kings County, and his/her successor in office, as a person on whom service of any process, issuing from such Surrogate's Court may be made in like manner and with like effect as if it were served personally upon me, whenever I cannot be found and served within the State of New York after due diligence used.",
+  "verification_domicile": "52 Dictum Court Brooklyn NY 11229",
+  "verification_signature_and_date": "MURIEL EVENSEN On the 25 day of February, 2017",
+  "notary_public": {
+    "name": "JOHN J. WALSH",
+    "registration_number": "02WM4143226",
+    "county_of_qualification": "Queens County",
+    "commission_expiration": "April 30, 2019"
+  },
+  "attorney_block": {
+    "signature": "John J Walsh",
+    "print_name": "JOHN J. WALSH",
+    "firm_name": "LAW OFFICES OF JOHN J. WALSH, ATTORNEY",
+    "address": "2642 Gerritsen Avenue, Brooklyn, NY 11229",
+    "phone": "718-646-2658",
+    "email": null
+  },
+  "rider_pages": "NONE",
+  "attachment_entries": [],
+  "continuation_petitioner_2": "NONE"
+}

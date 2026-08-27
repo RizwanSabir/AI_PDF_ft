@@ -1,0 +1,7 @@
+label,concurrency,docs,wall_s,infer_s,render_s,failed,tokens_total,gpu_mem_peak_mib,gpu_util_avg
+identical_4,4,4,82.8,81.0,1.8,0,9332,39289,96
+identical_8,8,8,86.1,83.9,2.2,0,18664,39289,94
+identical_16,16,16,100.9,97.8,3.1,0,37328,39289,93
+identical_24,24,24,121.5,117.3,4.2,0,55992,39289,91
+identical_32,32,32,136.9,131.6,5.3,0,74656,39552,90
+distinct_8,8,8,94.6,92.2,2.4,0,12707,39481,94

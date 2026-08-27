@@ -1,0 +1,5 @@
+=== setup finished, starting batch 22:25:19 ===
+8 file(s), workers=8, chunk=40
+  chunk 1: 8 docs in 84.0s (10.5s/doc)
+TOTAL 8 docs in 85.7s (10.7s/doc), 0 failed
+BATCH_DONE rc=0
