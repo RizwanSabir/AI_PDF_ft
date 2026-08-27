@@ -1,0 +1,3665 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Medical Encounter and Billing Extraction Schema",
+  "type": "object",
+  "description": "Extracted structured data for a single medical encounter (visit note) and its associated billing/claims summary. Key names and value types in this schema are aligned to match the reference (Gemini) extraction pipeline's own output structure field-for-field, so both pipelines produce directly comparable JSON. Every property defined at every level of this schema is required and must always be present in the output, even when its value is unknown or not found in the document - use null for a missing scalar value, an empty array [] for a missing/empty list, and an object with all of its own required sub-keys present (each null/empty as needed) for a missing nested object. Never omit a defined key from the output.",
+  "properties": {
+    "document_metadata": {
+      "type": "object",
+      "description": "Metadata about the source document(s) this record was extracted from.",
+      "properties": {
+        "source_file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original filename of the source document, e.g. 'visit_note_148238.pdf'."
+        },
+        "document_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Unique identifier assigned to this document by the extraction/processing system."
+        },
+        "provider_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the healthcare provider or clinic that authored/issued the document."
+        },
+        "extracted_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Timestamp when this document was processed and extracted, e.g. '2026-08-27T10:15:00Z'."
+        },
+        "page_count": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Total number of pages in the source document."
+        },
+        "client_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the client organization (e.g. EHR vendor or health system) that supplied this document for processing."
+        },
+        "client_uuid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Unique identifier (UUID) of the client organization that supplied this document."
+        },
+        "claim_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Billing claim identifier associated with this encounter, if applicable."
+        },
+        "client_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Identifier of the client organization within the source system."
+        },
+        "batch_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Identifier of the processing batch this document belongs to."
+        },
+        "attachments": {
+          "type": "object",
+          "description": "References to related documents bundled with this record.",
+          "properties": {
+            "visit_note": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Filename or identifier of the associated visit note document."
+            },
+            "billing_summary": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Filename or identifier of the associated billing summary document."
+            }
+          },
+          "required": [
+            "visit_note",
+            "billing_summary"
+          ]
+        }
+      },
+      "required": [
+        "source_file",
+        "document_id",
+        "provider_name",
+        "extracted_at",
+        "page_count",
+        "client_name",
+        "client_uuid",
+        "claim_id",
+        "client_id",
+        "batch_id",
+        "attachments"
+      ]
+    },
+    "patient": {
+      "type": "object",
+      "description": "Demographic information identifying the patient seen in this encounter.",
+      "properties": {
+        "last_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Patient's legal last name (surname), e.g. 'Smith'."
+        },
+        "first_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Patient's legal first name (given name), e.g. 'John'."
+        },
+        "middle_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Patient's middle name or initial, if recorded."
+        },
+        "patient_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Unique identifier assigned to the patient within the provider's system, e.g. a medical record number."
+        },
+        "age": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Patient's age at the time of the encounter, e.g. '45'."
+        },
+        "sex": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Patient's sex as recorded in the chart, e.g. 'Male' or 'Female'."
+        },
+        "date_of_birth": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Patient's date of birth, e.g. '1980-01-15'."
+        }
+      },
+      "required": [
+        "last_name",
+        "first_name",
+        "middle_name",
+        "patient_id",
+        "age",
+        "sex",
+        "date_of_birth"
+      ]
+    },
+    "appointment": {
+      "type": "object",
+      "description": "Details of the scheduled visit/appointment this document covers.",
+      "properties": {
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date the appointment occurred, e.g. '2026-08-20'."
+        },
+        "time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Scheduled or actual start time of the appointment, e.g. '09:30 AM'."
+        },
+        "service_department": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the clinical department or specialty where the appointment took place, e.g. 'Cardiology'."
+        }
+      },
+      "required": [
+        "date",
+        "time",
+        "service_department"
+      ]
+    },
+    "chief_complaint": {
+      "type": "array",
+      "description": "List of the patient's stated reasons for the visit, in their own words. If the document explicitly states there is no chief complaint (e.g. 'None recorded.' or 'Lab only'), include that exact text as a single item - do not return an empty array just because no symptom was reported; an explicit non-finding is still documented data.",
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "A single reported chief complaint or presenting symptom, e.g. 'shortness of breath'."
+      }
+    },
+    "care_team": {
+      "type": "array",
+      "description": "List of clinicians involved in the patient's care who are referenced in this document's Care Team section specifically. If that section explicitly states there is no care team on file (e.g. 'Pt states none'), return an empty array - do not substitute the rendering/supervising provider or any other provider named elsewhere in the document.",
+      "items": {
+        "type": "object",
+        "description": "A single care team member's identifying and contact information.",
+        "properties": {
+          "specialty": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Clinical specialty of this care team member, e.g. 'Internal Medicine'."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Full name of this care team member, e.g. 'Dr. Jane Doe'."
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Practice or office address of this care team member."
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Contact phone number for this care team member."
+          },
+          "fax": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Fax number for this care team member."
+          },
+          "npi": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "National Provider Identifier (NPI), a 10-digit unique ID for this provider."
+          }
+        },
+        "required": [
+          "specialty",
+          "name",
+          "address",
+          "phone",
+          "fax",
+          "npi"
+        ]
+      }
+    },
+    "pharmacies": {
+      "type": "array",
+      "description": "List of pharmacies associated with the patient, e.g. their preferred pharmacy on file.",
+      "items": {
+        "type": "object",
+        "description": "A single pharmacy's identifying and contact information.",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the pharmacy, e.g. 'CVS Pharmacy #1234'. Do not append the `type` value (e.g. 'ERX') onto this field - it belongs in `type` instead."
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of pharmacy, e.g. 'Retail', 'Mail Order', or 'ERX'."
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Street address of the pharmacy."
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Contact phone number for the pharmacy."
+          },
+          "fax": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Fax number for the pharmacy."
+          }
+        },
+        "required": [
+          "name",
+          "type",
+          "address",
+          "phone",
+          "fax"
+        ]
+      }
+    },
+    "vitals": {
+      "type": "object",
+      "description": "Vital signs and physical measurements recorded during the encounter.",
+      "properties": {
+        "height": {
+          "type": "object",
+          "description": "Patient's recorded height measurement.",
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Numeric height value, e.g. 68."
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Unit of measure for the height value, e.g. 'in' or 'cm'."
+            },
+            "raw": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Original unstructured text this height reading was extracted from, e.g. 'Ht: 5'8\" (standing)'."
+            },
+            "position": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Patient position when height was measured, e.g. 'standing'."
+            },
+            "timestamp": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date and/or time the height was recorded."
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "raw",
+            "position",
+            "timestamp"
+          ]
+        },
+        "weight": {
+          "type": "object",
+          "description": "Patient's recorded weight measurement.",
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Numeric weight value, e.g. 165."
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Unit of measure for the weight value, e.g. 'lbs' or 'kg'."
+            },
+            "qualifier": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Additional context about how the weight was obtained, e.g. 'estimated', 'measured', or a clothing note such as 'With clothes' if that is how the document labels this reading. If the document has only ONE such note next to the weight (not two separately labeled fields), put it here in `qualifier`, not in `wearing`."
+            },
+            "wearing": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Clothing or equipment the patient was wearing when weighed, e.g. 'street clothes' - only fill this when the document has a SEPARATE, distinct clothing field from `qualifier`. Do not duplicate the same single note into both `qualifier` and `wearing`."
+            },
+            "timestamp": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date and/or time the weight was recorded."
+            },
+            "raw": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Original unstructured text this weight reading was extracted from, e.g. 'Wt: 165 lb (street clothes)'."
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "qualifier",
+            "wearing",
+            "timestamp",
+            "raw"
+          ]
+        },
+        "bmi": {
+          "type": "object",
+          "description": "Patient's calculated Body Mass Index (BMI).",
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Numeric BMI value, e.g. 24.5."
+            },
+            "timestamp": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date and/or time the BMI was recorded."
+            },
+            "raw": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Original unstructured text this BMI value was extracted from."
+            }
+          },
+          "required": [
+            "value",
+            "timestamp",
+            "raw"
+          ]
+        },
+        "blood_pressure": {
+          "type": "array",
+          "description": "List of blood pressure readings taken during the encounter (may include multiple readings, e.g. sitting and standing). Capture exactly the readings printed in the document - do not duplicate a single reading into two entries.",
+          "items": {
+            "type": "object",
+            "description": "A single blood pressure reading entry.",
+            "properties": {
+              "systolic": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Systolic (top number) blood pressure value, e.g. 134."
+              },
+              "diastolic": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Diastolic (bottom number) blood pressure value, e.g. 82."
+              },
+              "position": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Patient position for this reading, e.g. 'sitting', 'standing', or 'orthostatic'."
+              },
+              "arm": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Arm the reading was taken on, e.g. 'R arm' or 'left arm'."
+              },
+              "timestamp": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Date and/or time this reading was recorded."
+              },
+              "raw": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Original unstructured text this reading was extracted from, e.g. 'BP: 134/82 sitting R arm 08/26/2026 11:35 am'."
+              }
+            },
+            "required": [
+              "systolic",
+              "diastolic",
+              "position",
+              "arm",
+              "timestamp",
+              "raw"
+            ]
+          }
+        },
+        "pulse": {
+          "type": "object",
+          "description": "Patient's recorded pulse/heart rate.",
+          "properties": {
+            "value": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Numeric pulse rate in beats per minute, e.g. 72."
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Unit of measure for the pulse value, e.g. 'bpm'."
+            },
+            "rhythm": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Character of the pulse rhythm, e.g. 'regular' or 'irregular'."
+            },
+            "timestamp": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date and/or time the pulse was recorded."
+            },
+            "raw": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Original unstructured text this pulse reading was extracted from."
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "rhythm",
+            "timestamp",
+            "raw"
+          ]
+        },
+        "respiratory_rate": {
+          "type": "object",
+          "description": "Patient's recorded respiratory (breathing) rate.",
+          "properties": {
+            "value": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Numeric respiratory rate in breaths per minute, e.g. 16."
+            },
+            "timestamp": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date and/or time the respiratory rate was recorded."
+            },
+            "raw": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Original unstructured text this respiratory rate was extracted from."
+            }
+          },
+          "required": [
+            "value",
+            "timestamp",
+            "raw"
+          ]
+        },
+        "temperature": {
+          "type": "object",
+          "description": "Patient's recorded body temperature.",
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Numeric temperature value, e.g. 98.6."
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Unit of measure for the temperature value, e.g. 'F' or 'C'."
+            },
+            "method": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Method used to take the temperature, e.g. 'oral' or 'temporal'."
+            },
+            "timestamp": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date and/or time the temperature was recorded."
+            },
+            "raw": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Original unstructured text this temperature reading was extracted from."
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "method",
+            "timestamp",
+            "raw"
+          ]
+        },
+        "pain_scale": {
+          "type": "object",
+          "description": "Patient's self-reported pain level.",
+          "properties": {
+            "value": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Reported pain score, typically on a 0-10 scale, e.g. 3."
+            },
+            "timestamp": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date and/or time the pain score was recorded."
+            },
+            "raw": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Original unstructured text this pain score was extracted from."
+            }
+          },
+          "required": [
+            "value",
+            "timestamp",
+            "raw"
+          ]
+        },
+        "o2_saturation": {
+          "type": "object",
+          "description": "Patient's recorded blood oxygen saturation (SpO2).",
+          "properties": {
+            "value": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Numeric oxygen saturation percentage, e.g. 98."
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Unit of measure for the value, e.g. '%'."
+            },
+            "condition": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Condition under which the reading was taken, e.g. 'room air' or 'on 2L O2'."
+            },
+            "timestamp": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date and/or time the oxygen saturation was recorded."
+            },
+            "raw": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Original unstructured text this oxygen saturation reading was extracted from."
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "condition",
+            "timestamp",
+            "raw"
+          ]
+        },
+        "body_surface_area": {
+          "type": "object",
+          "description": "Patient's calculated Body Surface Area (BSA), often used for medication dosing.",
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Numeric body surface area value, e.g. 1.8."
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Unit of measure for the value, e.g. 'm2'."
+            },
+            "timestamp": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date and/or time the body surface area was recorded."
+            },
+            "raw": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Original unstructured text this body surface area value was extracted from."
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "timestamp",
+            "raw"
+          ]
+        }
+      },
+      "required": [
+        "height",
+        "weight",
+        "bmi",
+        "blood_pressure",
+        "pulse",
+        "respiratory_rate",
+        "temperature",
+        "pain_scale",
+        "o2_saturation",
+        "body_surface_area"
+      ]
+    },
+    "allergies": {
+      "type": "object",
+      "description": "Patient's documented drug, food, and environmental allergies.",
+      "properties": {
+        "reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the allergy list was reviewed during this encounter."
+        },
+        "last_reviewed_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date the allergy list was last reviewed."
+        },
+        "nkda": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True if 'No Known Drug Allergies' was documented for the patient."
+        },
+        "items": {
+          "type": "array",
+          "description": "List of individual documented allergies.",
+          "items": {
+            "type": "object",
+            "description": "A single documented allergy entry.",
+            "properties": {
+              "allergen": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Name of the substance the patient is allergic to, e.g. 'Penicillin'."
+              },
+              "reaction": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Reaction the patient experiences from this allergen, e.g. 'Hives' or 'Anaphylaxis'."
+              },
+              "severity": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Severity of the allergic reaction, e.g. 'Mild', 'Moderate', or 'Severe'."
+              },
+              "status": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Current status of this allergy record, e.g. 'Active' or 'Inactive'."
+              },
+              "onset_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Date this allergy was first identified or reported."
+              },
+              "comments": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Free-text notes about this allergy."
+              },
+              "raw": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Original unstructured text this allergy entry was extracted from."
+              }
+            },
+            "required": [
+              "allergen",
+              "reaction",
+              "severity",
+              "status",
+              "onset_date",
+              "comments",
+              "raw"
+            ]
+          }
+        },
+        "integration_warnings": {
+          "type": "array",
+          "description": "Warnings generated when reconciling this allergy list against another system's records (e.g. duplicate or conflicting entries). This array is empty in almost all documents; its item structure below is a best-effort placeholder, not confirmed against a populated real-world example - capture whatever fields the warning actually contains if one is present.",
+          "items": {
+            "type": "object",
+            "description": "A single allergy-list reconciliation warning.",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "Category of the warning, e.g. 'duplicate' or 'conflict'."
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Text of the warning message describing the allergy data discrepancy."
+              }
+            },
+            "required": [
+              "type",
+              "description"
+            ]
+          }
+        }
+      },
+      "required": [
+        "reviewed",
+        "last_reviewed_date",
+        "nkda",
+        "items",
+        "integration_warnings"
+      ]
+    },
+    "family_history": {
+      "type": "object",
+      "description": "Patient's documented family medical history.",
+      "properties": {
+        "reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the family history was reviewed during this encounter."
+        },
+        "last_reviewed": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date or timestamp when the family history was last reviewed."
+        },
+        "items": {
+          "type": "array",
+          "description": "List of individual family history entries, one per relative reported.",
+          "items": {
+            "type": "object",
+            "description": "A single family history entry for one relative.",
+            "properties": {
+              "relation": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Family relationship of the person this history entry is about, e.g. 'Mother', 'Father', 'Brother'."
+              },
+              "conditions": {
+                "type": "object",
+                "description": "The medical condition(s) reported for this relative.",
+                "properties": {
+                  "history_details": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Condition(s) documented for this relative, e.g. 'Hypertensive disorder - Malignant neoplasm of ovary'. Join multiple conditions for the same relative with ' - '."
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Additional structured notes for this entry, e.g. 'Procedure Description: ... | Family Member Status: Deceased | Contributed to Death: No'. Null if the document has no such notes for this relative."
+                  },
+                  "deceased": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Whether the document indicates this relative is deceased (true) or living (false)."
+                  }
+                },
+                "required": [
+                  "history_details",
+                  "notes",
+                  "deceased"
+                ]
+              },
+              "raw": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Original unstructured text this family history entry was extracted from, e.g. 'Reviewed Family History Mother - Hypertensive disorder - Malignant neoplasm of ovary'."
+              }
+            },
+            "required": [
+              "relation",
+              "conditions",
+              "raw"
+            ]
+          }
+        }
+      },
+      "required": [
+        "reviewed",
+        "last_reviewed",
+        "items"
+      ]
+    },
+    "social_history": {
+      "type": "object",
+      "description": "Patient's documented social history, e.g. lifestyle, habits, and occupation.",
+      "properties": {
+        "reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the social history was reviewed during this encounter."
+        },
+        "last_reviewed_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date the social history was last reviewed."
+        },
+        "items": {
+          "type": "array",
+          "description": "List of social history questions and the patient's answers. These sections commonly contain 20-40 Q&A pairs spanning many categories (e.g. Tobacco/Alcohol/Drug Use, Advance Directive, Diet and Exercise, Home and Environment, Lifestyle safety, Relationships and Sexuality, Education/Occupation, Migrated Local Questions). Capture every Q&A pair present in the document, in full - do not sample, summarize, or stop partway through the list. When an answer has a primary displayed value plus a parenthetical sub-note (e.g. 'Occasional (Notes: Monthly or less)'), use the primary displayed value as `answer`, not the parenthetical note.",
+          "items": {
+            "type": "object",
+            "description": "A single social history question/answer pair.",
+            "properties": {
+              "category": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Category of the social history question, e.g. 'Tobacco Use' or 'Alcohol Use'."
+              },
+              "question": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Text of the social history question asked, e.g. 'Do you smoke?'."
+              },
+              "answer": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Patient's answer to this social history question, e.g. 'Never smoker'."
+              }
+            },
+            "required": [
+              "category",
+              "question",
+              "answer"
+            ]
+          }
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original unstructured text the social history section was extracted from."
+        }
+      },
+      "required": [
+        "reviewed",
+        "last_reviewed_date",
+        "items",
+        "raw"
+      ]
+    },
+    "insurance": {
+      "type": "object",
+      "description": "Patient's insurance coverage information.",
+      "properties": {
+        "primary": {
+          "type": "object",
+          "description": "Patient's primary insurance plan details.",
+          "properties": {
+            "payer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Name of the primary insurance payer/carrier, e.g. 'Blue Cross Blue Shield'."
+            },
+            "plan_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Type of insurance plan, e.g. 'PPO' or 'HMO'."
+            },
+            "insurance_number": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Patient's primary insurance member/policy ID number."
+            },
+            "policy_group_number": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Group number associated with the primary insurance policy."
+            }
+          },
+          "required": [
+            "payer",
+            "plan_type",
+            "insurance_number",
+            "policy_group_number"
+          ]
+        },
+        "secondary": {
+          "type": "object",
+          "description": "Patient's secondary insurance plan details, if any.",
+          "properties": {
+            "payer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Name of the secondary insurance payer/carrier."
+            },
+            "self_pay": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Whether the patient is responsible for self-pay on costs not covered by insurance."
+            }
+          },
+          "required": [
+            "payer",
+            "self_pay"
+          ]
+        },
+        "prescription": {
+          "type": "object",
+          "description": "Prescription drug coverage details.",
+          "properties": {
+            "pbm": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Name of the Pharmacy Benefit Manager (PBM) administering prescription drug coverage."
+            },
+            "eligibility": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Prescription drug coverage eligibility status."
+            }
+          },
+          "required": [
+            "pbm",
+            "eligibility"
+          ]
+        }
+      },
+      "required": [
+        "primary",
+        "secondary",
+        "prescription"
+      ]
+    },
+    "surgical_procedure_history": {
+      "type": "object",
+      "description": "Patient's documented history of past surgical procedures.",
+      "properties": {
+        "reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the surgical history was reviewed during this encounter."
+        },
+        "last_reviewed": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date or timestamp when the surgical history was last reviewed."
+        },
+        "items": {
+          "type": "array",
+          "description": "List of individual past surgical procedures.",
+          "items": {
+            "type": "object",
+            "description": "A single past surgical procedure entry.",
+            "properties": {
+              "procedure": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Name of the surgical procedure performed, e.g. 'Appendectomy', or 'none' if the document explicitly states no surgical history."
+              },
+              "date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Date the surgical procedure was performed."
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Additional narrative details about the procedure."
+              },
+              "raw": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Original unstructured text this procedure entry was extracted from."
+              }
+            },
+            "required": [
+              "procedure",
+              "date",
+              "description",
+              "raw"
+            ]
+          }
+        }
+      },
+      "required": [
+        "reviewed",
+        "last_reviewed",
+        "items"
+      ]
+    },
+    "gyn_history": {
+      "type": "object",
+      "description": "Patient's documented gynecological history.",
+      "properties": {
+        "reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the gynecological history was reviewed during this encounter."
+        },
+        "last_reviewed": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date or timestamp when the gynecological history was last reviewed."
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original unstructured text the gynecological history section was extracted from."
+        }
+      },
+      "required": [
+        "reviewed",
+        "last_reviewed",
+        "raw"
+      ]
+    },
+    "obstetric_history": {
+      "type": "object",
+      "description": "Patient's documented obstetric (pregnancy) history.",
+      "properties": {
+        "reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the obstetric history was reviewed during this encounter."
+        },
+        "last_reviewed": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date or timestamp when the obstetric history was last reviewed."
+        },
+        "past_pregnancies": {
+          "type": "array",
+          "description": "List of the patient's prior pregnancies and their outcomes. This array is empty in almost all documents; its item structure below is a best-effort placeholder, not confirmed against a populated real-world example - capture whatever fields are actually present if this section has data.",
+          "items": {
+            "type": "object",
+            "description": "A single past pregnancy record.",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "Category or outcome type of the pregnancy record, e.g. 'Term', 'Preterm', or 'Miscarriage'."
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Narrative details of this past pregnancy, e.g. 'Full-term vaginal delivery, 2015, no complications'."
+              }
+            },
+            "required": [
+              "type",
+              "description"
+            ]
+          }
+        }
+      },
+      "required": [
+        "reviewed",
+        "last_reviewed",
+        "past_pregnancies"
+      ]
+    },
+    "past_medical_history": {
+      "type": "object",
+      "description": "Patient's documented past medical history, organized by body system or condition.",
+      "properties": {
+        "reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the past medical history was reviewed during this encounter."
+        },
+        "last_reviewed_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date the past medical history was last reviewed."
+        },
+        "component_wise_history": {
+          "type": "array",
+          "description": "Past medical history broken down by body system or component. This array is empty in almost all documents; its item structure below is a best-effort placeholder, not confirmed against a populated real-world example - capture whatever fields are actually present if this section has data.",
+          "items": {
+            "type": "object",
+            "description": "A single past medical history entry for one body system or condition category.",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "Body system or category this history entry belongs to, e.g. 'Cardiovascular' or 'Endocrine'."
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Narrative description of the patient's past medical history for this category."
+              }
+            },
+            "required": [
+              "type",
+              "description"
+            ]
+          }
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original unstructured text the past medical history section was extracted from."
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Additional free-text notes or comments about the patient's past medical history."
+        }
+      },
+      "required": [
+        "reviewed",
+        "last_reviewed_date",
+        "component_wise_history",
+        "raw",
+        "notes"
+      ]
+    },
+    "hpi": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "History of Present Illness: narrative description of the patient's current symptoms and their progression, as documented by the provider. This section often includes a templated block (e.g. Diet/Nutrition, Fracture Risk, Physical Activity, ER/Hospital History, Orientation, Memory, Speech/Motor, Hearing, Vision, IADLs, Home Safety, Oral Health, recent lab/screening values and due dates) preceding the free-text narrative. Capture the full text verbatim, including that templated block - do not omit it or start only at the narrative portion. If the document's HPI section is very short (e.g. just 'Lab only' or a single sentence), still capture that short text exactly as printed - do not leave this field null just because there is little content."
+    },
+    "ros": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Review of Systems: narrative summary of the provider's system-by-system review of patient-reported symptoms."
+    },
+    "physical_exam": {
+      "type": "object",
+      "description": "Findings from the provider's physical examination, organized by body system. If a Physical Exam section is present anywhere in the document (even if brief, templated, or just a due/last-completed status), it must be captured - do not leave this entire object null.",
+      "properties": {
+        "constitutional": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for general/constitutional appearance, e.g. 'well-nourished, no acute distress'."
+        },
+        "psychiatric": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for psychiatric/mental status."
+        },
+        "head": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for the head."
+        },
+        "eyes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for the eyes."
+        },
+        "enmt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for ears, nose, mouth, and throat."
+        },
+        "neck": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for the neck."
+        },
+        "lungs": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for the lungs/respiratory system."
+        },
+        "cardiovascular": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for the cardiovascular system."
+        },
+        "abdomen": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for the abdomen."
+        },
+        "musculoskeletal": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for the musculoskeletal system."
+        },
+        "neurologic": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for the neurologic system."
+        },
+        "skin": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for the skin."
+        },
+        "back": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for the back."
+        },
+        "other": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Examination findings for any body system not covered by the other fields."
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full original unstructured text of the physical exam section, captured verbatim and in its entirety - do not summarize or truncate."
+        }
+      },
+      "required": [
+        "constitutional",
+        "psychiatric",
+        "head",
+        "eyes",
+        "enmt",
+        "neck",
+        "lungs",
+        "cardiovascular",
+        "abdomen",
+        "musculoskeletal",
+        "neurologic",
+        "skin",
+        "back",
+        "other",
+        "raw"
+      ]
+    },
+    "procedure_documentation": {
+      "type": "array",
+      "description": "List of documented procedures performed and recorded during this encounter, taken from the document's own 'Procedure Documentation' section only. Do not add an entry that duplicates or paraphrases text from `assessment_plan` or other sections - if this section contains only one line, this array must have exactly one entry.",
+      "items": {
+        "type": "object",
+        "description": "A single procedure documentation entry.",
+        "properties": {
+          "procedure": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the procedure this documentation entry is for, e.g. 'Medicare AWV'."
+          },
+          "documentation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The documentation text printed for this procedure, e.g. 'Patient presents today for their Annual Wellness Visit.'."
+          }
+        },
+        "required": [
+          "procedure",
+          "documentation"
+        ]
+      }
+    },
+    "return_to_office": {
+      "type": "array",
+      "description": "List of follow-up appointment recommendations made during this encounter. Capture every return-to-office entry - documents may list more than one (e.g. a lab follow-up plus a provider follow-up).",
+      "items": {
+        "type": "object",
+        "description": "A single follow-up/return-visit recommendation.",
+        "properties": {
+          "provider": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the provider the patient should follow up with."
+          },
+          "visit_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Type of follow-up visit recommended, e.g. 'Office Visit' or 'Telehealth'."
+          },
+          "department": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Department the follow-up visit should be scheduled with."
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Recommended or scheduled date for the follow-up visit."
+          },
+          "timestamp": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Date and/or time the follow-up recommendation was recorded."
+          }
+        },
+        "required": [
+          "provider",
+          "visit_type",
+          "department",
+          "date",
+          "timestamp"
+        ]
+      }
+    },
+    "encounter_signoff": {
+      "type": "object",
+      "description": "Sign-off and authorship details for this encounter documentation.",
+      "properties": {
+        "signed_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the provider who signed off on this encounter note."
+        },
+        "signed_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date the encounter note was signed."
+        },
+        "performed_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the provider who performed the encounter/services."
+        },
+        "reviewed_signed_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the provider who reviewed and co-signed this encounter note, if applicable."
+        },
+        "reviewed_signed_datetime": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date and time the reviewing provider co-signed this note."
+        }
+      },
+      "required": [
+        "signed_by",
+        "signed_date",
+        "performed_by",
+        "reviewed_signed_by",
+        "reviewed_signed_datetime"
+      ]
+    },
+    "appointment_summary": {
+      "type": "object",
+      "description": "Summary of appointment and patient details as they appear on the billing/appointment summary document (may duplicate fields captured elsewhere).",
+      "properties": {
+        "patient": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Patient's full name as it appears on the appointment summary."
+        },
+        "gender": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Patient's gender as recorded on the appointment summary."
+        },
+        "patient_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Patient's identifier as recorded on the appointment summary."
+        },
+        "age": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Patient's age as recorded on the appointment summary."
+        },
+        "dob": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Patient's date of birth as recorded on the appointment summary."
+        },
+        "appointment_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date of the appointment as recorded on the appointment summary."
+        },
+        "appointment_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Time of the appointment as recorded on the appointment summary."
+        },
+        "service_department": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Clinical department where the appointment took place, as recorded on the appointment summary. Copy only the department name itself - do not append stray characters bleeding in from an adjacent table cell."
+        },
+        "rendering_provider": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the provider who rendered services during this appointment."
+        },
+        "appointment_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Type/category of the appointment, e.g. 'New Patient' or 'Follow-up'."
+        },
+        "Insurance": {
+          "type": "object",
+          "description": "Insurance details as recorded on the appointment summary.",
+          "properties": {
+            "primary": {
+              "type": "object",
+              "description": "Primary insurance details as recorded on the appointment summary.",
+              "properties": {
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Name of the primary insurance payer."
+                },
+                "insurance_number": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Patient's primary insurance member/policy ID number."
+                }
+              },
+              "required": [
+                "name",
+                "insurance_number"
+              ]
+            },
+            "secondary": {
+              "type": "object",
+              "description": "Secondary insurance details as recorded on the appointment summary.",
+              "properties": {
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Name of the secondary insurance payer."
+                },
+                "insurance_number": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Patient's secondary insurance member/policy ID number."
+                }
+              },
+              "required": [
+                "name",
+                "insurance_number"
+              ]
+            },
+            "prescription": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Prescription drug coverage details noted on the appointment summary."
+            },
+            "eligibility": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Insurance eligibility status noted on the appointment summary."
+            },
+            "supervising_provider": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Name of the supervising provider associated with this appointment's insurance/billing."
+            }
+          },
+          "required": [
+            "primary",
+            "secondary",
+            "prescription",
+            "eligibility",
+            "supervising_provider"
+          ]
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original unstructured text the appointment summary was extracted from."
+        }
+      },
+      "required": [
+        "patient",
+        "gender",
+        "patient_id",
+        "age",
+        "dob",
+        "appointment_date",
+        "appointment_time",
+        "service_department",
+        "rendering_provider",
+        "appointment_type",
+        "Insurance",
+        "raw"
+      ]
+    },
+    "diagnosis": {
+      "type": "array",
+      "description": "List of diagnoses assigned during this encounter.",
+      "items": {
+        "type": "object",
+        "description": "A single diagnosis entry.",
+        "properties": {
+          "diagnosis_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the diagnosed condition, e.g. 'Type 2 Diabetes Mellitus'."
+          },
+          "diagnosis_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Diagnosis billing code for this diagnosis, e.g. an ICD-10 code such as 'E11.9'."
+          },
+          "code_description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Human-readable description of the diagnosis code, exactly as printed in the document - do not expand an abbreviated/truncated code-description cell into its full unabbreviated form."
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Additional notes or comments about this diagnosis."
+          },
+          "raw": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Original unstructured text this diagnosis entry was extracted from."
+          }
+        },
+        "required": [
+          "diagnosis_name",
+          "diagnosis_code",
+          "code_description",
+          "notes",
+          "raw"
+        ]
+      }
+    },
+    "services": {
+      "type": "object",
+      "description": "Billable services, procedures, labs, and codes documented for this encounter.",
+      "properties": {
+        "em": {
+          "type": "array",
+          "description": "List of Evaluation and Management (E/M) service codes billed for this encounter. Capture every row in the E&M section of the Services table, including a row flagged 'Missing Procedure Code' with no assigned CPT code - it still has its own ICD-10 codes and is a real billable line item that must not be dropped.",
+          "items": {
+            "type": "object",
+            "description": "A single E/M billing line item.",
+            "properties": {
+              "procedure_code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "CPT/HCPCS procedure code for this E/M service, e.g. '99213'. Empty string if the row is flagged 'Missing Procedure Code'."
+              },
+              "code_description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Human-readable description of the procedure code."
+              },
+              "modifiers": {
+                "type": "array",
+                "description": "Billing modifier codes applied to this E/M service.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single billing modifier code, e.g. '25' or '59'."
+                }
+              },
+              "units": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Number of units billed for this service."
+              },
+              "icd10_codes": {
+                "type": "array",
+                "description": "ICD-10 diagnosis codes linked to this E/M service.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single ICD-10 diagnosis code linked to this service, e.g. 'I10'. Must be a real ICD-10 code in standard format (a letter, two digits, optional decimal plus up to 4 alphanumeric characters, e.g. 'E11.9', 'M54.42', 'Z00.01') - never a descriptive phrase, note, or annotation. If the document has no such code for this row, omit it from the array rather than inventing or borrowing one.",
+                  "pattern": "^[A-Z][0-9]{2}\\.?[0-9A-Z]{0,4}$"
+                }
+              },
+              "bill": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Whether this service should be billed."
+              },
+              "missing_procedure_code": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "True if this row is flagged as having no assigned procedure code."
+              }
+            },
+            "required": [
+              "procedure_code",
+              "code_description",
+              "modifiers",
+              "units",
+              "icd10_codes",
+              "bill",
+              "missing_procedure_code"
+            ]
+          }
+        },
+        "procedures": {
+          "type": "array",
+          "description": "List of in-office/imaging procedures documented for this encounter's billing. Capture every row in the Services/Procedures table, including simple or minor-looking entries such as blood draws, venipuncture (CPT 36415), imaging orders (e.g. echocardiogram), or annual wellness visit lines - these are easy to skip but are billable line items and must not be dropped even if their diagnosis or procedure code field is blank/missing.",
+          "items": {
+            "type": "object",
+            "description": "A single documented procedure/imaging billing line item.",
+            "properties": {
+              "procedure_code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "CPT/HCPCS procedure code for this procedure, e.g. '93306' for an echocardiogram. Empty string if the row is flagged 'Missing Procedure Code'."
+              },
+              "code_description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Human-readable description of the procedure, e.g. 'ECHOCARDIOGRAM'."
+              },
+              "modifiers": {
+                "type": "array",
+                "description": "Billing modifier codes applied to this procedure.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single billing modifier code, e.g. '25' or '59'."
+                }
+              },
+              "units": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Number of units billed for this procedure."
+              },
+              "icd10_codes": {
+                "type": "array",
+                "description": "ICD-10 diagnosis codes linked to this procedure.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single ICD-10 diagnosis code linked to this procedure, e.g. 'Z13.6'. Must be a real ICD-10 code in standard format (a letter, two digits, optional decimal plus up to 4 alphanumeric characters, e.g. 'E11.9', 'M54.42', 'Z00.01') - never a descriptive phrase, note, or annotation. If the document has no such code for this row, omit it from the array rather than inventing or borrowing one.",
+                  "pattern": "^[A-Z][0-9]{2}\\.?[0-9A-Z]{0,4}$"
+                }
+              },
+              "bill": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Whether this procedure should be billed."
+              },
+              "missing_procedure_code": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "True if this row is flagged as having no assigned procedure code."
+              },
+              "missing_diagnosis": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "True if this row is flagged as having no supporting diagnosis code."
+              }
+            },
+            "required": [
+              "procedure_code",
+              "code_description",
+              "modifiers",
+              "units",
+              "icd10_codes",
+              "bill",
+              "missing_procedure_code",
+              "missing_diagnosis"
+            ]
+          }
+        },
+        "questionnaires": {
+          "type": "array",
+          "description": "List of clinical questionnaires administered and billed during this encounter (e.g. PHQ-9, Mini-Cog). This holds the billing/CPT-II code for administering the instrument - the actual scored result belongs in the separate top-level `screening` section.",
+          "items": {
+            "type": "object",
+            "description": "A single administered questionnaire billing line item.",
+            "properties": {
+              "instrument": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Name of the questionnaire/instrument administered, e.g. 'PHQ-2/PHQ-9' or 'Mini-Cog'."
+              },
+              "code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "CPT-II or billing code for administering this questionnaire, e.g. '3725F' or '1175F'."
+              },
+              "code_description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Human-readable description of the billing code, e.g. 'DEPRESSION SCREENING' or 'SCREENING FOR DEMENTIA'."
+              },
+              "units": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Number of units billed for this questionnaire."
+              },
+              "icd10_codes": {
+                "type": "array",
+                "description": "ICD-10 diagnosis codes linked to this questionnaire.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single ICD-10 diagnosis code linked to this questionnaire. Must be a real ICD-10 code in standard format (a letter, two digits, optional decimal plus up to 4 alphanumeric characters, e.g. 'E11.9', 'M54.42', 'Z00.01') - never a descriptive phrase, note, or annotation. If the document has no such code for this row, omit it from the array rather than inventing or borrowing one.",
+                  "pattern": "^[A-Z][0-9]{2}\\.?[0-9A-Z]{0,4}$"
+                }
+              },
+              "modifiers": {
+                "type": "array",
+                "description": "Billing modifier codes applied to this questionnaire.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single billing modifier code, e.g. '25' or '59'."
+                }
+              },
+              "bill": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Whether this questionnaire should be billed."
+              },
+              "missing_procedure_code": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "True if this row is flagged as having no assigned billing code."
+              },
+              "missing_diagnosis": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "True if this row is flagged as having no supporting diagnosis code."
+              }
+            },
+            "required": [
+              "instrument",
+              "code",
+              "code_description",
+              "units",
+              "icd10_codes",
+              "modifiers",
+              "bill",
+              "missing_procedure_code",
+              "missing_diagnosis"
+            ]
+          }
+        },
+        "labs": {
+          "type": "array",
+          "description": "List of laboratory orders associated with this encounter. Capture every row in the labs table, including entries with no assigned procedure code or diagnosis (e.g. a 'Blood Draw' row flagged 'Missing Procedure Code' or 'Missing Diagnosis') - these are still billable line items and must not be skipped just because a field is blank.",
+          "items": {
+            "type": "object",
+            "description": "A single lab order entry.",
+            "properties": {
+              "order_name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Name of the lab test ordered, e.g. 'CBC W/ DIFF'."
+              },
+              "procedure_code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "CPT/HCPCS procedure code for this lab test. Empty string if the row is flagged 'Missing Procedure Code'."
+              },
+              "code_description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Human-readable description of the procedure code, exactly as printed - do not expand it beyond what the code-description cell actually shows."
+              },
+              "destination": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Lab or facility the specimen/order was sent to, e.g. 'Sent to QUEST DIAGNOSTICS PSC (External)'."
+              },
+              "icd10_codes": {
+                "type": "array",
+                "description": "ICD-10 diagnosis codes justifying this lab order. Read this row's own ICD-10 Codes cell only - each lab order can have a different code list (some rows carry a single code, others carry many); never copy the code list from an adjacent row or a preceding/following page.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single ICD-10 diagnosis code linked to this lab order, e.g. 'E11.9'. Must be a real ICD-10 code in standard format (a letter, two digits, optional decimal plus up to 4 alphanumeric characters, e.g. 'E11.9', 'M54.42', 'Z00.01') - never a descriptive phrase, note, or annotation. If the document has no such code for this row, omit it from the array rather than inventing or borrowing one.",
+                  "pattern": "^[A-Z][0-9]{2}\\.?[0-9A-Z]{0,4}$"
+                }
+              },
+              "modifiers": {
+                "type": "array",
+                "description": "Billing modifier codes applied to this lab order.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single billing modifier code, e.g. '25' or '59'."
+                }
+              },
+              "bill": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Whether this lab order should be billed."
+              },
+              "missing_procedure_code": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "True if this row is flagged as having no assigned procedure code."
+              },
+              "missing_diagnosis": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "True if this row is flagged as having no supporting diagnosis code."
+              }
+            },
+            "required": [
+              "order_name",
+              "procedure_code",
+              "code_description",
+              "destination",
+              "icd10_codes",
+              "modifiers",
+              "bill",
+              "missing_procedure_code",
+              "missing_diagnosis"
+            ]
+          }
+        },
+        "cpt_ii_codes": {
+          "type": "array",
+          "description": "List of CPT Category II (quality reporting) codes documented for this encounter.",
+          "items": {
+            "type": "object",
+            "description": "A single CPT Category II code entry.",
+            "properties": {
+              "code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "CPT Category II code, e.g. '1034F'."
+              },
+              "code_description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Human-readable description of the code, e.g. 'CURRENT TOBACCO SMOKER'."
+              },
+              "basis": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Clinical basis or justification documented for reporting this code, e.g. 'Based on current tobacco use reported by patient'."
+              },
+              "units": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Number of units reported for this code."
+              },
+              "icd10_codes": {
+                "type": "array",
+                "description": "ICD-10 diagnosis codes linked to this CPT Category II code.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single ICD-10 diagnosis code linked to this CPT Category II code. Must be a real ICD-10 code in standard format (a letter, two digits, optional decimal plus up to 4 alphanumeric characters, e.g. 'E11.9', 'M54.42', 'Z00.01') - never a descriptive phrase, note, or annotation. If the document has no such code for this row, omit it from the array rather than inventing or borrowing one.",
+                  "pattern": "^[A-Z][0-9]{2}\\.?[0-9A-Z]{0,4}$"
+                }
+              },
+              "modifiers": {
+                "type": "array",
+                "description": "Billing modifier codes applied to this code.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single billing modifier code, e.g. '25' or '59'."
+                }
+              },
+              "bill": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Whether this code should be billed."
+              },
+              "missing_diagnosis": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "True if this row is flagged as having no supporting diagnosis code."
+              }
+            },
+            "required": [
+              "code",
+              "code_description",
+              "basis",
+              "units",
+              "icd10_codes",
+              "modifiers",
+              "bill",
+              "missing_diagnosis"
+            ]
+          }
+        },
+        "miscellaneous": {
+          "type": "array",
+          "description": "List of miscellaneous billing or service notes not captured in the other service categories, e.g. 'Add Service'.",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A single miscellaneous billing or service note."
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Additional free-text notes or comments about the billed services for this encounter, e.g. a coder instruction like 'Apply all ICD-10 codes'. Look for this text near the bottom of the Services table, separate from any individual line item - it is easy to overlook because it is not attached to a specific code row."
+        }
+      },
+      "required": [
+        "em",
+        "procedures",
+        "questionnaires",
+        "labs",
+        "cpt_ii_codes",
+        "miscellaneous",
+        "notes"
+      ]
+    },
+    "provider_review": {
+      "type": "object",
+      "description": "Provider's sign-off on the billing information for this encounter.",
+      "properties": {
+        "billing_tab_review_complete": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the provider marked the billing tab review checkbox as complete - read the checkbox's actual checked/unchecked state, do not assume it is checked."
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name of the provider who performed the billing review, exactly as printed (e.g. a lowercase username like 'uezeonu') - do not transpose or 'correct' letters."
+        },
+        "review_datetime": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date and time the billing review was completed."
+        }
+      },
+      "required": [
+        "billing_tab_review_complete",
+        "reviewer",
+        "review_datetime"
+      ]
+    },
+    "medical_decision_making": {
+      "type": "object",
+      "description": "Documentation supporting the complexity of medical decision-making (MDM) for this encounter.",
+      "properties": {
+        "review_of_external_patient_chart": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Notes on whether/how an external patient chart was reviewed as part of medical decision-making."
+        },
+        "education_provided_to_patient": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Description of education or counseling provided directly to the patient."
+        },
+        "education_provided_to_nurse_caregiver": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Description of education or counseling provided to a nurse or caregiver."
+        },
+        "time_given": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether time-based billing criteria were documented for this visit."
+        },
+        "time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Total time spent on the encounter, as documented for time-based billing, e.g. '25 minutes'."
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original unstructured text the medical decision-making section was extracted from."
+        }
+      },
+      "required": [
+        "review_of_external_patient_chart",
+        "education_provided_to_patient",
+        "education_provided_to_nurse_caregiver",
+        "time_given",
+        "time",
+        "raw"
+      ]
+    },
+    "problems": {
+      "type": "object",
+      "description": "Patient's active problem list documented during this encounter.",
+      "properties": {
+        "reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the problem list was reviewed during this encounter."
+        },
+        "last_reviewed_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date the problem list was last reviewed."
+        },
+        "items": {
+          "type": "array",
+          "description": "List of individual entries on the patient's problem list. This section can contain TWO differently-formatted blocks of entries - a bulleted 'Reviewed Problems' list, AND a separate trailing block of additional problems (often marked Inactive) written as pipe-delimited fields instead of bullets, e.g. '*Problem Name: X *Problem Code Type: ICD-10 *Problem Code: F31.30 *Start Date: ... *Problem Status: Inactive *Comments: ... | *Problem Name: Y *Problem Code: R03 ...'. Each '*Problem Name: ...' segment separated by '|' in that trailing block is a SEPARATE problem entry and must be added to this array just like the bulleted ones - do not stop after the bulleted list.",
+          "items": {
+            "type": "object",
+            "description": "A single entry on the patient's problem list.",
+            "properties": {
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Description of the problem/condition, e.g. 'Hypertension'."
+              },
+              "raw": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Original unstructured text this problem entry was extracted from - write this field FIRST, copying the literal text for THIS row only (its own Problem Code / Problem Code Type / Comments text), before filling in `icd10_codes` below. Ground the codes you assign in `icd10_codes` strictly in what you just wrote here - never in text from a different row."
+              },
+              "onset_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Date this problem was first identified or reported."
+              },
+              "mra_indicator": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Whether this problem has Medicare Risk Adjustment (HCC) relevance. Look for an explicit marker on this problem's own row - e.g. the literal text 'MRA Indicator -' appearing right before 'Last Reported' in that row's line. If this row's text includes 'MRA Indicator -', set true; if the row's 'Last Reported' text has no such marker, set false. This value genuinely varies per problem (it is not always the same for every row), so do not leave every entry null by default; only use null if the document truly gives no indication either way for this specific row."
+              },
+              "last_reported": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Date this problem was last reported/confirmed."
+              },
+              "icd10_codes": {
+                "type": "array",
+                "description": "ICD-10 diagnosis codes associated with this problem. Before assigning a code to this entry, re-check it against this problem's own `description` text - a code only belongs here if it is the code explicitly printed on THIS problem's row. Two different problem rows must never share a code unless the document explicitly repeats that same code on both rows; if you find yourself about to copy a code that was already used for a different problem in this list, stop and verify it against this row's own text first. Only include actual code values (e.g. 'J45.909') that belong to this specific problem line - never a code copied from an adjacent row or a preceding/following page. If the document shows only a descriptive annotation (e.g. a pharmacogenomic note) with no actual code, leave this array empty and put the annotation text in `raw` instead.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single ICD-10 diagnosis code associated with this problem, e.g. 'J45.909'. Must be a real ICD-10 code in standard format (a letter, two digits, optional decimal plus up to 4 alphanumeric characters, e.g. 'E11.9', 'M54.42', 'Z00.01') - never a descriptive phrase, note, or annotation. If the document has no such code for this row, omit it from the array rather than inventing or borrowing one.",
+                  "pattern": "^[A-Z][0-9]{2}\\.?[0-9A-Z]{0,4}$"
+                }
+              },
+              "code_type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Type/system of the diagnosis code used, e.g. 'ICD-10'."
+              }
+            },
+            "required": [
+              "description",
+              "raw",
+              "onset_date",
+              "mra_indicator",
+              "last_reported",
+              "icd10_codes",
+              "code_type"
+            ]
+          }
+        },
+        "integration_warnings": {
+          "type": "array",
+          "description": "Warnings generated when reconciling the problem list against another system's records (e.g. duplicate or conflicting entries). This array is empty in almost all documents; its item structure below is a best-effort placeholder, not confirmed against a populated real-world example - capture whatever fields the warning actually contains if one is present.",
+          "items": {
+            "type": "object",
+            "description": "A single problem-list reconciliation warning.",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "Category of the warning, e.g. 'duplicate' or 'conflict'."
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Text of the warning message describing the problem-list data discrepancy."
+              }
+            },
+            "required": [
+              "type",
+              "description"
+            ]
+          }
+        }
+      },
+      "required": [
+        "reviewed",
+        "last_reviewed_date",
+        "items",
+        "integration_warnings"
+      ]
+    },
+    "screening": {
+      "type": "array",
+      "description": "Results of scored clinical screening instruments administered during this encounter (e.g. a 'Screening' table listing PHQ-9 depression score, GAD-7 anxiety score, Mini-Cog, STEADI fall-risk score, Katz ADL score, AAFP Social Needs Tool). This is distinct from `services.questionnaires`, which holds the billing/CPT-II code for administering an instrument - this section holds the actual scored result/finding. Capture every instrument and score shown, even if `services.questionnaires` already lists the same instrument by billing code. This section does not exist in the reference (Gemini) pipeline's schema at all, so its data is otherwise silently dropped there - it is a deliberate addition here to avoid losing that content, not a mirror of the reference structure.",
+      "items": {
+        "type": "object",
+        "description": "A single scored screening instrument result.",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the screening instrument, e.g. 'PHQ-9', 'GAD-7', 'Mini-Cog', 'STEADI Fall Risk', 'Katz ADL', 'AAFP Social Needs Tool'."
+          },
+          "score": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Numeric or coded score result for this instrument, e.g. '9' or '0'."
+          },
+          "finding": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Interpreted finding or risk category for this score, e.g. 'Negative', 'Positive', 'Low Risk'."
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Date this screening instrument was administered/scored."
+          },
+          "raw": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Original unstructured text this screening result was extracted from."
+          }
+        },
+        "required": [
+          "name",
+          "score",
+          "finding",
+          "date",
+          "raw"
+        ]
+      }
+    },
+    "vaccines": {
+      "type": "object",
+      "description": "Patient's immunization/vaccination history.",
+      "properties": {
+        "reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the vaccination history was reviewed during this encounter."
+        },
+        "last_reviewed_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date the vaccination history was last reviewed."
+        },
+        "items": {
+          "type": "array",
+          "description": "List of administered or historical vaccine records.",
+          "items": {
+            "type": "object",
+            "description": "A single vaccine record.",
+            "properties": {
+              "category": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Vaccine category/section header this row is listed under, e.g. 'COVID-19' or 'Diphtheria, Tetanus, Pertussis'. Use only the actual header text for THIS row - do not carry a header forward onto a row that belongs to a different section, and do not concatenate the next section's header into this field."
+              },
+              "type": {
+                "type": "string",
+                "description": "Full vaccine product/type description exactly as printed, e.g. 'COVID-19, mRNA, LNP-S, PF, 30 mcg/0.3 mL dose (Pfizer-BioNTech)'. Copy the complete text for this row only - do not truncate it or merge in text from an adjacent row/header."
+              },
+              "date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Date the vaccine was administered."
+              },
+              "amount": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Dose amount administered, e.g. '0.5 mL'. Leave null/empty if the document's own 'Amt.' column is blank for this row - do not infer a dose from the `type` description text."
+              },
+              "route": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Route of administration, e.g. 'Intramuscular' or 'Oral'. Leave null/empty if this row's Route column is blank - do not copy a value from an adjacent row."
+              },
+              "site": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Body site where the vaccine was administered, e.g. 'Deltoid, Left'. Leave null/empty if this row's Site column is blank - do not copy a value from an adjacent row."
+              },
+              "ndc": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "National Drug Code (NDC) of the vaccine product administered."
+              },
+              "lot_number": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Manufacturer lot number of the vaccine dose administered. Check this row's own Lot # column even when other columns in the same row are blank - a row can have a populated lot number while its route/site/manufacturer columns are empty, so do not skip reading this column just because neighboring columns had nothing."
+              },
+              "manufacturer": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Manufacturer of the vaccine administered, e.g. 'Pfizer, Inc'. Spell the manufacturer name exactly as it conventionally appears - do not drop letters."
+              },
+              "expiration_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Expiration date of the vaccine lot administered."
+              },
+              "vis": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Vaccine Information Statement (VIS) document or version provided to the patient."
+              },
+              "vis_given": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Date the Vaccine Information Statement was given to the patient."
+              },
+              "vaccinator": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Name or credentials of the person who administered the vaccine."
+              }
+            },
+            "required": [
+              "category",
+              "type",
+              "date",
+              "amount",
+              "route",
+              "site",
+              "ndc",
+              "lot_number",
+              "manufacturer",
+              "expiration_date",
+              "vis",
+              "vis_given",
+              "vaccinator"
+            ]
+          }
+        }
+      },
+      "required": [
+        "reviewed",
+        "last_reviewed_date",
+        "items"
+      ]
+    },
+    "medications": {
+      "type": "object",
+      "description": "Patient's medication list documented during this encounter.",
+      "properties": {
+        "reviewed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the medication list was reviewed during this encounter."
+        },
+        "last_reviewed_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date the medication list was last reviewed."
+        },
+        "items": {
+          "type": "array",
+          "description": "List of individual medication entries.",
+          "items": {
+            "type": "object",
+            "description": "A single medication entry.",
+            "properties": {
+              "name": {
+                "type": "array",
+                "description": "Medication name(s), e.g. brand and generic names such as ['Lipitor', 'Atorvastatin'].",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single name variant for this medication."
+                }
+              },
+              "strength": {
+                "type": "array",
+                "description": "Medication strength/dosage value(s), e.g. ['20 mg'].",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single strength/dosage value for this medication."
+                }
+              },
+              "form": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Dosage form of the medication, e.g. 'Tablet' or 'Capsule'."
+              },
+              "sig": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Prescribed usage instructions (Sig), e.g. 'Take 1 tablet by mouth daily'."
+              },
+              "status": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Current status of this medication, e.g. 'prescribed' or 'discontinued'."
+              },
+              "status_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Date this medication's status was last updated."
+              },
+              "internal_note": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Internal clinical note about this medication, not part of patient instructions, e.g. 'Quantity: 2'."
+              },
+              "prescribed_by_other": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Whether this medication was prescribed by a provider outside this practice."
+              },
+              "icd10_codes": {
+                "type": "array",
+                "description": "ICD-10 diagnosis codes justifying this medication.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single ICD-10 diagnosis code linked to this medication, e.g. 'E11.9'. Must be a real ICD-10 code in standard format (a letter, two digits, optional decimal plus up to 4 alphanumeric characters, e.g. 'E11.9', 'M54.42', 'Z00.01') - never a descriptive phrase, note, or annotation. If the document has no such code for this row, omit it from the array rather than inventing or borrowing one.",
+                  "pattern": "^[A-Z][0-9]{2}\\.?[0-9A-Z]{0,4}$"
+                }
+              },
+              "icd10_descriptions": {
+                "type": "array",
+                "description": "Human-readable descriptions of the diagnosis codes justifying this medication, in the same order as `icd10_codes`.",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A single diagnosis description linked to this medication."
+                }
+              },
+              "raw": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Original unstructured text this medication entry was extracted from."
+              }
+            },
+            "required": [
+              "name",
+              "strength",
+              "form",
+              "sig",
+              "status",
+              "status_date",
+              "internal_note",
+              "prescribed_by_other",
+              "icd10_codes",
+              "icd10_descriptions",
+              "raw"
+            ]
+          }
+        }
+      },
+      "required": [
+        "reviewed",
+        "last_reviewed_date",
+        "items"
+      ]
+    },
+    "documents_for_discussion": {
+      "type": "array",
+      "description": "List of documents or items flagged by the provider for discussion during the visit. This array is empty in almost all documents; its item structure below is a best-effort placeholder, not confirmed against a populated real-world example - capture whatever fields are actually present if this section has data.",
+      "items": {
+        "type": "object",
+        "description": "A single document or item flagged for discussion.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Category of the document flagged for discussion, e.g. 'Lab Result' or 'Imaging Report'."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Narrative details describing why this document was flagged for discussion."
+          }
+        },
+        "required": [
+          "type",
+          "description"
+        ]
+      }
+    },
+    "assessment_plan": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Provider's narrative assessment and treatment plan for this encounter."
+    },
+    "patient_instructions": {
+      "type": "object",
+      "description": "Patient-facing screening recommendations and personalized health plan, typically found on a dedicated 'Screening Recommendation and Personalized Health Plan' page toward the end of the document. Capture this section if present - it is easy to miss because it is patient-education content rather than clinical documentation, but it commonly appears as its own page. This section does not exist in the reference (Gemini) pipeline's schema at all, so its data is otherwise silently dropped there - it is a deliberate addition here to avoid losing that content, not a mirror of the reference structure.",
+      "properties": {
+        "screening_recommendations": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Narrative screening recommendation text covering areas such as vaccines, prostate, colorectal, eye, cholesterol, and diabetes screening, as presented to the patient."
+        },
+        "personalized_health_plan": {
+          "type": "array",
+          "description": "List of personalized health plan categories and their assessed level, e.g. Fall Risk, Home Environment Safety Risk, Dementia Risk, Depression Risk, Smoking Risk, Weight, Nutrition, Physical Activity.",
+          "items": {
+            "type": "object",
+            "description": "A single personalized health plan category and its assessment.",
+            "properties": {
+              "category": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Name of the health plan category, e.g. 'Fall Risk' or 'Nutrition'."
+              },
+              "assessment": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Assessed level or status for this category, e.g. 'Low', 'Safe', 'Appropriate', 'Non Smoker'."
+              }
+            },
+            "required": [
+              "category",
+              "assessment"
+            ]
+          }
+        },
+        "chronic_disease_risks": {
+          "type": "array",
+          "description": "List of chronic disease risk categories and their assessed risk level, e.g. Stroke, Heart Attack, Clogging of the Arteries, Diabetes.",
+          "items": {
+            "type": "object",
+            "description": "A single chronic disease risk category and its assessed level.",
+            "properties": {
+              "condition": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Name of the chronic disease/condition, e.g. 'Stroke' or 'Diabetes'."
+              },
+              "risk_level": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Assessed risk level for this condition, e.g. 'Low', 'Low Risk', 'High'."
+              }
+            },
+            "required": [
+              "condition",
+              "risk_level"
+            ]
+          }
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full original unstructured text of the patient instructions / personalized health plan page, captured verbatim and in its entirety."
+        }
+      },
+      "required": [
+        "screening_recommendations",
+        "personalized_health_plan",
+        "chronic_disease_risks",
+        "raw"
+      ]
+    },
+    "client": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name of the client organization this encounter record belongs to."
+    },
+    "client_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Identifier of the client organization within the source system."
+    },
+    "client_uuid": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Unique identifier (UUID) of the client organization."
+    },
+    "billing_summary": {
+      "type": "object",
+      "description": "Billing and claims summary data for this patient, typically pulled from a separate billing report.",
+      "properties": {
+        "success": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the billing summary was successfully retrieved and parsed."
+        },
+        "filename": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Filename of the source billing summary document."
+        },
+        "data": {
+          "type": "object",
+          "description": "Parsed contents of the billing summary.",
+          "properties": {
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Name of the source system/file the billing data was pulled from."
+            },
+            "patient": {
+              "type": "object",
+              "description": "Patient demographic details as recorded in the billing system.",
+              "properties": {
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Patient's full name as recorded in the billing system, e.g. 'Irina FRIDMAN'."
+                },
+                "age": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Patient's age as recorded in the billing system, e.g. 79."
+                },
+                "sex": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Patient's sex as recorded in the billing system."
+                },
+                "pronouns": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Patient's pronouns as recorded in the billing system, e.g. 'she/her'."
+                },
+                "date_of_birth": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Patient's date of birth as recorded in the billing system."
+                },
+                "mrn": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Patient's Medical Record Number (MRN) in the billing system."
+                },
+                "enterprise_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Patient's identifier within the enterprise/health system."
+                },
+                "language": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Patient's preferred language as recorded in the billing system, e.g. 'ENG'."
+                },
+                "phone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Patient's contact phone number as recorded in the billing system."
+                }
+              },
+              "required": [
+                "name",
+                "age",
+                "sex",
+                "pronouns",
+                "date_of_birth",
+                "mrn",
+                "enterprise_id",
+                "language",
+                "phone"
+              ]
+            },
+            "filters": {
+              "type": "object",
+              "description": "Filter criteria used to generate this billing summary report.",
+              "properties": {
+                "view_claims": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Claim view/status filter applied when generating the report, e.g. 'Open and Closed Claims'."
+                },
+                "service_department": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Service department filter applied when generating the report, e.g. 'All'."
+                },
+                "other_display_options": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Additional display options applied when generating the report, e.g. 'None'."
+                },
+                "service_date_from": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Start date of the service date range filter."
+                },
+                "service_date_to": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "End date of the service date range filter."
+                },
+                "plan": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Insurance plan filter applied when generating the report, if the document shows one."
+                }
+              },
+              "required": [
+                "view_claims",
+                "service_department",
+                "other_display_options",
+                "service_date_from",
+                "service_date_to",
+                "plan"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "description": "List of individual billing claims for this patient.",
+              "items": {
+                "type": "object",
+                "description": "A single billing claim entry.",
+                "properties": {
+                  "claim_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Unique identifier of this billing claim."
+                  },
+                  "service_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Date of service for this claim."
+                  },
+                  "supervising_provider": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Name of the provider supervising the billed services on this claim."
+                  },
+                  "total_charges": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Total dollar amount charged on this claim."
+                  },
+                  "insurance_payments": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Total dollar amount paid by insurance on this claim."
+                  },
+                  "insurance_adjustments": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Total dollar amount adjusted or written off by insurance on this claim."
+                  },
+                  "patient_payments": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Total dollar amount paid by the patient on this claim."
+                  },
+                  "patient_adjustments": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Total dollar amount adjusted or written off for the patient on this claim."
+                  },
+                  "insurance_balance": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Remaining balance owed by insurance on this claim."
+                  },
+                  "patient_balance": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Remaining balance owed by the patient on this claim."
+                  },
+                  "claim_balance": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Total remaining balance (insurance plus patient) owed on this claim."
+                  },
+                  "procedure_groups": {
+                    "type": "array",
+                    "description": "Billed procedures grouped under this claim, with their transactions and outstanding balances.",
+                    "items": {
+                      "type": "object",
+                      "description": "A single billed procedure group within this claim.",
+                      "properties": {
+                        "procedure": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Code or name of the billed procedure, e.g. '1111F'."
+                        },
+                        "transactions": {
+                          "type": "array",
+                          "description": "List of individual financial transactions posted against this procedure.",
+                          "items": {
+                            "type": "object",
+                            "description": "A single financial transaction (charge, payment, or adjustment) posted against this procedure.",
+                            "properties": {
+                              "service_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Date of service this transaction relates to."
+                              },
+                              "post_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Date this transaction was posted to the account."
+                              },
+                              "transaction_type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Type of financial transaction, e.g. 'CHARGE', 'PAYMENT', or 'ADJUSTMENT'."
+                              },
+                              "reason": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Reason code or description for this transaction, e.g. a denial reason."
+                              },
+                              "plan": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Insurance plan associated with this transaction."
+                              },
+                              "payment_batch": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Batch identifier the payment was recorded under."
+                              },
+                              "ins_1": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Amount or detail associated with the primary insurance for this transaction."
+                              },
+                              "ins_2": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Amount or detail associated with the secondary insurance for this transaction."
+                              },
+                              "patient": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "Amount or detail associated with the patient for this transaction."
+                              }
+                            },
+                            "required": [
+                              "service_date",
+                              "post_date",
+                              "transaction_type",
+                              "reason",
+                              "plan",
+                              "payment_batch",
+                              "ins_1",
+                              "ins_2",
+                              "patient"
+                            ]
+                          }
+                        },
+                        "outstanding": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "description": "Outstanding balance breakdown for this procedure.",
+                          "properties": {
+                            "ins_1": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Outstanding balance owed by primary insurance for this procedure."
+                            },
+                            "ins_2": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Outstanding balance owed by secondary insurance for this procedure."
+                            },
+                            "patient": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Outstanding balance owed by the patient for this procedure."
+                            }
+                          },
+                          "required": [
+                            "ins_1",
+                            "ins_2",
+                            "patient"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "procedure",
+                        "transactions",
+                        "outstanding"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "claim_id",
+                  "service_date",
+                  "supervising_provider",
+                  "total_charges",
+                  "insurance_payments",
+                  "insurance_adjustments",
+                  "patient_payments",
+                  "patient_adjustments",
+                  "insurance_balance",
+                  "patient_balance",
+                  "claim_balance",
+                  "procedure_groups"
+                ]
+              }
+            },
+            "totals": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "description": "Total dollar amounts summarized across all claims in this report - same shape as one claim's summary fields, but aggregated. Omit/null this whole object if the report has no claims to total.",
+              "properties": {
+                "total_charges": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Total dollar amount charged across all claims."
+                },
+                "insurance_payments": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Total dollar amount paid by insurance across all claims."
+                },
+                "insurance_adjustments": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Total dollar amount adjusted or written off by insurance across all claims."
+                },
+                "patient_payments": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Total dollar amount paid by the patient across all claims."
+                },
+                "patient_adjustments": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Total dollar amount adjusted or written off for the patient across all claims."
+                },
+                "insurance_balance": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Total remaining balance owed by insurance across all claims."
+                },
+                "patient_balance": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Total remaining balance owed by the patient across all claims."
+                },
+                "claim_balance": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Total remaining balance (insurance plus patient) owed across all claims."
+                }
+              },
+              "required": [
+                "total_charges",
+                "insurance_payments",
+                "insurance_adjustments",
+                "patient_payments",
+                "patient_adjustments",
+                "insurance_balance",
+                "patient_balance",
+                "claim_balance"
+              ]
+            },
+            "unapplied_balance": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Dollar amount of payments received but not yet applied to a specific claim or charge."
+            },
+            "unapplied_as_of": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date as of which the unapplied balance was calculated."
+            },
+            "total_balance_due": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Total outstanding balance due across all claims."
+            },
+            "total_balance_due_as_of": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Date as of which the total balance due was calculated."
+            },
+            "statements": {
+              "type": "array",
+              "description": "List of patient billing statements that have been generated or sent.",
+              "items": {
+                "type": "object",
+                "description": "A single billing statement entry.",
+                "properties": {
+                  "sent": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Date this statement was sent, e.g. '03/31/2026'."
+                  },
+                  "due": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Payment due date/terms for this statement, e.g. 'Upon receipt'."
+                  },
+                  "balance": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Dollar balance shown on this statement, e.g. '30.00'."
+                  },
+                  "recipient": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Name of the person this statement was sent to."
+                  },
+                  "method": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Delivery method for this statement, e.g. 'Paper E-statement'."
+                  }
+                },
+                "required": [
+                  "sent",
+                  "due",
+                  "balance",
+                  "recipient",
+                  "method"
+                ]
+              }
+            }
+          },
+          "required": [
+            "source",
+            "patient",
+            "filters",
+            "claims",
+            "totals",
+            "unapplied_balance",
+            "unapplied_as_of",
+            "total_balance_due",
+            "total_balance_due_as_of",
+            "statements"
+          ]
+        }
+      },
+      "required": [
+        "success",
+        "filename",
+        "data"
+      ]
+    }
+  },
+  "required": [
+    "document_metadata",
+    "patient",
+    "appointment",
+    "chief_complaint",
+    "care_team",
+    "pharmacies",
+    "vitals",
+    "allergies",
+    "family_history",
+    "social_history",
+    "insurance",
+    "surgical_procedure_history",
+    "gyn_history",
+    "obstetric_history",
+    "past_medical_history",
+    "hpi",
+    "ros",
+    "physical_exam",
+    "procedure_documentation",
+    "return_to_office",
+    "encounter_signoff",
+    "appointment_summary",
+    "diagnosis",
+    "services",
+    "provider_review",
+    "medical_decision_making",
+    "problems",
+    "screening",
+    "vaccines",
+    "medications",
+    "documents_for_discussion",
+    "assessment_plan",
+    "patient_instructions",
+    "client",
+    "client_id",
+    "client_uuid",
+    "billing_summary"
+  ]
+}
